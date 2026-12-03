@@ -1,6 +1,21 @@
-STORM ATLAS 风暴纪元
-项目课程作者：周吉哲
+MIT License
 
-项目源代码的开源许可证待作者确认。本文件记录候选包的授权状态，未授予额外的开源或再分发许可。
+Copyright (c) 2026 周吉哲
 
-第三方依赖及数据继续适用各自的许可证和署名条件。随包可读的第三方文本见 third-party-licenses，数据出处、处理范围与使用条件见包根目录的 README.md。公开发布前应核验拟发布的代码、地图图面和数据分发条件。
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

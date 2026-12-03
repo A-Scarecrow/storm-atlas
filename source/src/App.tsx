@@ -123,6 +123,7 @@ export function App() {
   const leftVisible = mobile ? mobilePanel === 'left' : leftOpen
   const rightVisible = mobile ? mobilePanel === 'right' : rightOpen
   const coastal = useCoastalLayers(viewer, mode === 'case', flat, time)
+  const coastalDetail = mode === 'case' && coastal.showWorldCover && coastal.worldcoverStatus === 'ready'
   const [mapSource, mapTitle, mapSubtitle, leftTitle, rightTitle] = modeLabels[mode]
 
   const go = (next: Mode) => {
@@ -420,9 +421,13 @@ export function App() {
   }
   const zoom = (direction: 1 | -1) => {
     if (!viewer) return
-    const distance = Math.max(15_000, viewer.camera.positionCartographic.height * 0.2)
-    if (direction === 1) viewer.camera.zoomIn(distance)
-    else viewer.camera.zoomOut(distance)
+    const { camera, scene } = viewer
+    const height = camera.positionCartographic.height
+    const distance = coastalDetail ? height * 0.2 : Math.max(15_000, height * 0.2)
+    if (direction === 1) {
+      const remaining = Math.max(0, height - scene.screenSpaceCameraController.minimumZoomDistance)
+      if (remaining > 0) camera.zoomIn(Math.min(distance, remaining))
+    } else camera.zoomOut(distance)
   }
   const emptyWind = windMode && activeLayers.length > 0 && activeLayers.every(({ id }) =>
     windStatus?.layers[id] === 'error' || windStatus?.layers[id] === 'unavailable')
@@ -487,7 +492,7 @@ export function App() {
       <section className={`map-stack ${stats ? 'stats-stack' : ''}`} aria-label="地图与分析">
         <div className={theme === 'natural' ? 'map-stage natural-map' : 'map-stage'} data-storm-display={archivePage ? (stormMode ? 'selected' : activeTrackMode) : undefined} data-wind-ready={windMode ? activeLayers.filter(({ id }) => windStatus?.layers[id] === 'ready').map(({ id }) => id).join(',') : ''}>
           <div className={equalActive ? 'globe-stage hidden-globe' : 'globe-stage'}><Globe onViewer={onViewer} onError={onError} options={{
-            theme, grid, spin: spin && !mapPopup && !storyMode && !(archivePage && selectedSummary), lighting, flat, time: windMode || replayTime !== undefined ? timestamp : Date.UTC(year, 6, 27, 12),
+            theme, grid, spin: spin && !mapPopup && !storyMode && !(archivePage && selectedSummary), lighting, flat, coastalDetail, time: windMode || replayTime !== undefined ? timestamp : Date.UTC(year, 6, 27, 12),
           }} /></div>
           {equalActive && <EqualEarthAnalysis key={storyMode ? storyScene?.id : 'analysis'} initialMode={storyMode && storyScene?.id === 'distribution' ? 'genesis' : 'track'} storms={storyMode ? storms : cohort} yearCount={storyMode || !statsYear ? 46 : 1}
             timeLabel={storyMode || !statsYear ? '1980–2025' : String(statsYear)} selection={densitySelection} onCellSelect={setDensitySelection} />}

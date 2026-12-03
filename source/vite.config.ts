@@ -6,8 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: '../dist',
-    // Keep the published data and textures shared by this source and the website.
-    emptyOutDir: false,
+    emptyOutDir: true,
     chunkSizeWarningLimit: 5600,
   },
 })

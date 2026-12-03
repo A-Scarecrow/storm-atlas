@@ -52,16 +52,27 @@ def matches_running_site(port, fingerprint):
 
 
 def run():
-    dist = Path(__file__).resolve().parents[2] / "dist"
+    root = Path(__file__).resolve().parents[2]
+    dist = root / "dist"
     if not (dist / "index.html").is_file():
         print("缺少 dist/index.html。请按 README 的构建步骤准备网页。", file=sys.stderr)
         return 1
 
-    fingerprint = hashlib.sha256(os.path.normcase(str(dist)).encode("utf-8")).hexdigest()
+    if not (root / "data/ibtracs/index.json").is_file():
+        print("缺少项目根目录下的 data 运行数据。请保留完整提交包。", file=sys.stderr)
+        return 1
+    session_id = os.path.normcase(str(root)) + "|dist+data"
+    fingerprint = hashlib.sha256(session_id.encode("utf-8")).hexdigest()
 
     class AtlasHandler(SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, directory=dist, **kwargs)
+
+        def translate_path(self, path):
+            relative = Path(super().translate_path(path)).relative_to(dist)
+            if relative.parts[:1] == ("data",):
+                return os.fspath(root / relative)
+            return os.fspath(dist / relative)
 
         def do_HEAD(self):
             if self.path != PROBE_PATH:

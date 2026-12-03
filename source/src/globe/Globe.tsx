@@ -15,8 +15,12 @@ export interface GlobeOptions {
   spin: boolean
   lighting: boolean
   flat: boolean
+  coastalDetail: boolean
   time: number
 }
+
+const DEFAULT_MINIMUM_ZOOM_METERS = 5_000
+const COASTAL_MINIMUM_ZOOM_METERS = 1_200
 
 const home = { lon: 145, lat: 17, altitude: 13_800_000 }
 
@@ -131,7 +135,7 @@ export function Globe({ options, onViewer, onError }: {
     viewer.scene.fog.enabled = false
     if (viewer.scene.sun) viewer.scene.sun.show = false
     if (viewer.scene.moon) viewer.scene.moon.show = false
-    viewer.scene.screenSpaceCameraController.minimumZoomDistance = 5000
+    viewer.scene.screenSpaceCameraController.minimumZoomDistance = DEFAULT_MINIMUM_ZOOM_METERS
     viewer.scene.screenSpaceCameraController.maximumZoomDistance = 32_000_000
     flyMap(viewer, 'reset', 0)
     gridRef.current = addGraticule(viewer)
@@ -196,6 +200,13 @@ export function Globe({ options, onViewer, onError }: {
       }).catch((error: unknown) => { if (!cancelled) onError(String(error)) })
     return () => { cancelled = true; stopChecking?.() }
   }, [options.theme, onError])
+
+  useEffect(() => {
+    const controller = viewerRef.current?.scene.screenSpaceCameraController
+    if (controller) {
+      controller.minimumZoomDistance = options.coastalDetail ? COASTAL_MINIMUM_ZOOM_METERS : DEFAULT_MINIMUM_ZOOM_METERS
+    }
+  }, [options.coastalDetail])
 
   useEffect(() => {
     if (gridRef.current) gridRef.current.show = options.grid

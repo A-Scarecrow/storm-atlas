@@ -1,3 +1,4 @@
+import { asset } from '../utils/assets'
 import {
   bracketTime,
   interpolateCell,
@@ -97,8 +98,7 @@ export class WindFrameStore {
   index?: DatasetIndex
 
   constructor() {
-    const appRoot = new URL(import.meta.env.BASE_URL || './', document.baseURI)
-    this.baseUrl = new URL('data/era5/', appRoot)
+    this.baseUrl = new URL(asset('data/era5/'))
   }
 
   loadIndex(): Promise<DatasetIndex> {

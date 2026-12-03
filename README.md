@@ -2,7 +2,8 @@
 
 **全球热带气旋时空演化与多层风场交互地图**
 
-周吉哲 · 中国科学院大学地理科学与资源研究所 · 学号 202628006010006  
+周吉哲 · 中国科学院地理科学与资源研究所 · 学号 202628006010006
+
 中国科学院大学《现代地图学》 · 互联网地图学模块 · 2026 年
 
 ## 作品简介
@@ -11,9 +12,9 @@
 
 ## Windows 本地运行
 
-1. 双击 `启动风暴纪元.cmd`。脚本使用 Python 3.8 或更新版本的 HTTP 静态服务，以 `dist` 为网站根目录。
+1. 双击 `启动风暴纪元.cmd`。脚本使用 Python 3.8 或更新版本启动本地 HTTP 服务。网页位于 `dist/`，运行数据位于 `data/`。
 2. 默认访问地址为 `http://127.0.0.1:8000/`，浏览器会自动打开。若 8000 被其他服务占用，以脚本显示的回环地址为准。重复启动同一目录时复用已有服务。
-3. 在启动窗口按 Ctrl+C 可停止本次服务。若已安装 Node.js 和 npm，可在本目录改用 `npx --yes http-server dist -a 127.0.0.1 -p 8000`，首次使用需能访问 npm 仓库。网页需通过 HTTP 访问，以正确加载 JSON、风场和 Cesium Workers。
+3. 在启动窗口按 Ctrl+C 可停止本次服务。若已安装 Node.js 和 npm，可在仓库根目录执行 `npx --yes http-server . -a 127.0.0.1 -p 8000`，再打开 `http://127.0.0.1:8000/dist/`。首次使用需能访问 npm 仓库。网页需通过 HTTP 加载 JSON、风场和 Cesium Workers。
 
 ## 源码重建
 
@@ -25,9 +26,11 @@ npm install
 npm run build
 ```
 
-输出写入同级 `../dist`。请随源码保留 `dist/data` 与 `dist/textures`，构建复用这些有哈希校验的运行素材。历史轨迹按年、ERA5 按时次加载。源文件存放在 `source/src`，数据清单、处理脚本和许可随源码保留。静态文件路径兼容站点子目录。 [数据清单](source/data/data_manifest.json) · [源码许可状态](source/LICENSE)
+输出写入同级 `../dist`。请保留仓库根目录的 `data/`。重建使用其中已有的运行数据与底图纹理，文件均可通过数据清单的 SHA-256 核查。历史轨迹按年、ERA5 按时次加载。源文件存放在 `source/src`，数据清单和处理脚本随仓库保留。 [数据清单](source/data/data_manifest.json)
 
 ## 数据来源、变量与许可
+
+项目原创代码采用 MIT 许可证。第三方依赖、底图和数据适用各自的许可及署名条款。 [原创代码许可证](LICENSE) · [第三方依赖许可](source/third-party-licenses/)
 
 | 数据及版本 | 使用范围与变量 | 许可或署名 |
 | --- | --- | --- |
@@ -45,4 +48,4 @@ CesiumJS 负责 WGS 84 三维地球和轨迹，React 与 TypeScript 组织交互
 - [GitHub 源码仓库](https://github.com/A-Scarecrow/storm-atlas)
 - [在线访问地址](https://a-scarecrow.github.io/storm-atlas/dist/)
 
-本目录供本地候选验收。公开提交前确认拟发布图面与地标复核、项目源码和资料分发许可，再按实际地址完成提交。 [正式作业](https://raw.githubusercontent.com/Jianghao/ucasmap/gh-pages/docs/assignment-2026.md) · [十项自查](https://raw.githubusercontent.com/Jianghao/ucasmap/gh-pages/docs/checklist-10.md)
+本仓库包含可运行网页、原创源码、公开数据说明、三张作品截图和课程提交材料。 [正式作业](https://raw.githubusercontent.com/Jianghao/ucasmap/gh-pages/docs/assignment-2026.md) · [十项自查](https://raw.githubusercontent.com/Jianghao/ucasmap/gh-pages/docs/checklist-10.md)

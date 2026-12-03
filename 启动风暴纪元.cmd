@@ -23,8 +23,8 @@ goto finish
 :missing
 echo 未找到 Python 3.8 或更新版本。
 echo 请安装 Python 后重新打开本脚本，或在当前目录用 Node.js 和 npm 运行
-echo   npx --yes http-server dist -a 127.0.0.1 -p 8000
-echo 然后打开 http://127.0.0.1:8000/ 。如果端口已占用，可将 8000 改为 8001。
+echo   npx --yes http-server . -a 127.0.0.1 -p 8000
+echo 然后打开 http://127.0.0.1:8000/dist/ 。如果端口已占用，可将 8000 改为 8001。
 if not "%STORM_ATLAS_NO_OPEN%"=="1" pause
 popd
 exit /b 1

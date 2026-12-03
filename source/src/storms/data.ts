@@ -1,3 +1,5 @@
+import { asset } from '../utils/assets'
+
 export type StormCategory = 'TD' | 'TS' | 'C1' | 'C2' | 'C3' | 'C4' | 'C5' | 'NA'
 
 export interface StormSummary {
@@ -89,7 +91,7 @@ const yearCache = new Map<number, Promise<StormTrack[]>>()
 let indexPromise: Promise<ArchiveIndex> | undefined
 
 async function readArchive<T>(file: string): Promise<T> {
-  const response = await fetch(new URL(import.meta.env.BASE_URL + 'data/ibtracs/' + file, document.baseURI))
+  const response = await fetch(asset('data/ibtracs/' + file))
   if (!response.ok) throw new Error('IBTrACS 文件读取失败（' + response.status + '）')
   if (!response.headers.get('content-type')?.includes('json')) {
     throw new Error('IBTrACS 文件格式异常，请检查本地数据预处理结果。')

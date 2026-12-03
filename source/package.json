@@ -7,8 +7,8 @@
     "node": ">=22.17.0"
   },
   "scripts": {
-    "build": "tsc --noEmit && node scripts/check-runtime-data.mjs && node scripts/copy-cesium.mjs && vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 8000 --strictPort"
+    "build": "tsc --noEmit && node scripts/check-runtime-data.mjs && vite build && node scripts/copy-cesium.mjs",
+    "preview": "vite preview --outDir .. --host 127.0.0.1 --port 8000 --strictPort"
   },
   "dependencies": {
     "cesium": "1.147.0",
