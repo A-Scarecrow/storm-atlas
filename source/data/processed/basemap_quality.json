@@ -1,0 +1,96 @@
+{
+  "source_dimensions": [
+    10800,
+    5400
+  ],
+  "display_dimensions": [
+    4096,
+    2048
+  ],
+  "crs": "EPSG:4326",
+  "bounds": [
+    -180,
+    -90,
+    180,
+    90
+  ],
+  "vectors": {
+    "ne_110m_coastline": {
+      "features": 134,
+      "crs": "EPSG:4326",
+      "bounds": [
+        -180.0,
+        -85.60903777459774,
+        180.00000044181039,
+        83.64513
+      ],
+      "empty": 0,
+      "missing": 0,
+      "invalid": 0
+    },
+    "ne_110m_lakes": {
+      "features": 24,
+      "crs": "EPSG:4326",
+      "bounds": [
+        -124.95363440005697,
+        -16.536406345284952,
+        109.92980716353523,
+        66.96929759385118
+      ],
+      "empty": 0,
+      "missing": 0,
+      "invalid": 0
+    },
+    "ne_110m_land": {
+      "features": 127,
+      "crs": "EPSG:4326",
+      "bounds": [
+        -180.0,
+        -90.00000000000003,
+        180.00000000000014,
+        83.64513000000002
+      ],
+      "empty": 0,
+      "missing": 0,
+      "invalid": 1
+    },
+    "ne_110m_ocean": {
+      "features": 2,
+      "crs": "EPSG:4326",
+      "bounds": [
+        -180.0,
+        -85.60903777459777,
+        180.00000000000014,
+        90.00000000000003
+      ],
+      "empty": 0,
+      "missing": 0,
+      "invalid": 0
+    },
+    "ne_110m_rivers_lake_centerlines": {
+      "features": 13,
+      "crs": "EPSG:4326",
+      "bounds": [
+        -135.3134138724495,
+        -33.99358367282875,
+        129.95602664603723,
+        72.9065062527291
+      ],
+      "empty": 0,
+      "missing": 0,
+      "invalid": 0
+    }
+  },
+  "files": [
+    {
+      "path": "public/textures/earth-natural.webp",
+      "bytes": 1204404,
+      "sha256": "79048a334bf888686df51ea6235985e2cd54f8e12b50fc414b401971f9104066"
+    },
+    {
+      "path": "public/textures/earth-dark.webp",
+      "bytes": 319272,
+      "sha256": "75ec6311bc7e08807069e4ea4c54697f1643a32629b2b1c13fb4557b3763beb9"
+    }
+  ]
+}

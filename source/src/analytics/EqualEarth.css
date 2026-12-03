@@ -1,0 +1,67 @@
+.equal-earth {
+  display: grid;
+  grid-template-rows: auto minmax(95px, 1fr) auto;
+  min-width: 0;
+  min-height: 195px;
+  height: 100%;
+  padding: 9px 12px 11px;
+  color: #dceaf3;
+  background: #0d1926;
+}
+.equal-earth-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px 14px;
+}
+.equal-earth-header h2 { font-size: clamp(14px, 2vw, 18px); margin: 0; }
+.equal-earth-header p { color: #a9c0d3; font-size: 11px; margin: 3px 0; }
+.equal-earth-modes { display: flex; gap: 3px; }
+.equal-earth button {
+  padding: 5px 8px;
+  font-size: 11px;
+  border-radius: 5px;
+  color: #c9e2f2;
+  border: 1px solid #466176;
+  background: #152737;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.equal-earth-modes button[aria-pressed="true"] {
+  color: #fff;
+  border-color: #68abbb;
+  background: #225266;
+}
+.equal-earth-map {
+  display: block;
+  align-self: stretch;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+.equal-earth-map:focus-visible { outline: 1px dashed #84b9ca; outline-offset: -2px; }
+.equal-earth-footer { font-size: 11px; color: #b5ccdc; }
+.equal-earth-footer strong { color: #eff7fc; font-weight: 550; }
+.equal-earth-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  padding: 0;
+  margin: 5px 0;
+  list-style: none;
+}
+.equal-earth-legend li { display: inline-flex; align-items: center; gap: 4px; }
+.equal-earth-legend i { width: 13px; height: 9px; border: 1px solid #657a84; }
+.equal-earth-selection { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 10px; }
+.equal-earth-source { color: #a8becf; }
+.equal-earth-status { margin: auto; font-size: 13px; color: #b5ccdc; }
+@media (max-width: 700px) {
+  .equal-earth { padding: 6px 7px 8px; }
+  .equal-earth-modes button { min-height: 30px; }
+  .equal-earth-legend { gap: 2px 7px; }
+}

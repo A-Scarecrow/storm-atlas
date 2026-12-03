@@ -1,0 +1,114 @@
+.storytelling {
+  --story-accent: #f1c778;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  flex: 1 1 0;
+  block-size: 100%;
+  min-block-size: 0;
+  min-inline-size: 0;
+  background: #111d29;
+  color: #e0e9f0;
+}
+.story-heading {
+  padding: 1rem 1rem .75rem;
+  background: #14212e;
+  border-bottom: 1px solid #2d4353;
+}
+.story-heading > div { display: flex; align-items: baseline; justify-content: space-between; gap: 0.7rem; }
+.story-heading h2 { margin: 0; font-size: 1rem; line-height: 1.4; font-weight: 700; }
+.story-heading span { color: var(--story-accent); font-size: .82rem; white-space: nowrap; }
+.story-heading p { margin: .25rem 0 .65rem; color: #aeccda; font-size: .84rem; }
+.story-navigation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .32rem; }
+.story-navigation button {
+  min-inline-size: 0;
+  min-block-size: 2.125rem;
+  padding: .15rem .28rem;
+  border: 1px solid #385162;
+  border-radius: .3rem;
+  background: #192b38;
+  color: #cbdae3;
+  font: inherit;
+  font-size: .79rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.story-navigation button:hover, .story-navigation button:focus-visible { border-color: #a6bac4; color: #fff;}
+.story-navigation button[aria-current="step"] {
+  border-color: var(--story-accent);
+  background: #2f2a22;
+  color: #ffe3a8;
+}
+.story-scroll {
+  position: relative;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-behavior: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #466376 #111d29;
+}
+.story-scroll:focus-visible { outline: 2px solid var(--story-accent); outline-offset: -2px; }
+.story-chapter {
+  min-block-size: 100%;
+  box-sizing: border-box;
+  border-bottom: 1px solid #304654;
+  padding: 1rem;
+  font-size: .9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.story-chapter:last-child { border-bottom: 0; }
+.story-chapter h3 {
+  margin: 0 0 .6rem;
+  color: #edf5f9;
+  font-size: 1.13rem;
+  font-weight: 700;
+  line-height: 1.38;
+}
+.story-chapter p { margin: 0 0 .7rem; }
+.story-chapter .story-note { color: #adc2cb; font-size: .82rem; }
+.story-chapter .story-source { color: #aac1d2; font-size: .8rem; margin-block-end: .4rem; }
+.story-source a { color: #b0d7ef; text-underline-offset: .11em; }
+.story-observation { color: #e6ca97; font-size: .86rem; }
+.story-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem 1rem;
+  margin: .5rem 0 .8rem;
+  padding: .55rem 0;
+  border-block: 1px solid #344958;
+}
+.story-metrics dt { color: #adc1d0; font-size: .78rem; }
+.story-metrics dd { margin: .15rem 0 0; color: #ffe2a4; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.story-stat-chart { height: 10.75rem; margin-block: .45rem .72rem; }
+.story-track-chart { min-block-size: 12.35rem; margin-block: .25rem .75rem; }
+.story-track-chart .track-chart { height: 6rem; }
+.story-weather-wind { min-block-size: 6.6rem; }
+.story-weather-vertical { min-block-size: 9.8rem; }
+.story-levels { inline-size: 100%; border-collapse: collapse; margin-block: .34rem .8rem; font-size: .81rem; }
+.story-levels th, .story-levels td { border-bottom: 1px solid #314754; padding: .26rem .22rem; text-align: end; }
+.story-levels thead th { color: #a9c5d2; }
+.story-levels th:first-child { text-align: start; }
+.story-levels td { color: #ffd894; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 830px) {
+  .story-heading { padding: .48rem .65rem .46rem; }
+  .story-heading h2 { font-size: .92rem; }
+  .story-heading p { margin: .15rem 0 .43rem; font-size: .78rem; }
+  .story-navigation { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .25rem; }
+  .story-navigation button { min-block-size: 2.25rem; font-size: .72rem; }
+  .story-chapter { padding: .65rem; font-size: .87rem; }
+  .story-chapter h3 { font-size: 1rem; }
+}
+@media (max-width: 420px) {
+  .story-navigation button { padding-inline: .25rem; }
+  .story-track-chart { min-block-size: 10.85rem; }
+  .story-track-chart .track-chart { height: 5.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storytelling *, .storytelling *::before, .storytelling *::after { animation-duration: 0s; transition-duration: 0s; scroll-behavior: auto; }
+}
+
+@media (max-width: 768px) {
+  [data-mobile-drawer] .storytelling { flex: none; block-size: calc(38dvh - 50px); }
+}

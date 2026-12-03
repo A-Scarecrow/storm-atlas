@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "raw_files_sha256_verified": 16,
+  "core_raw_files_sha256_verified": 12,
+  "optional_raw_files_sha256_verified": 4,
+  "supporting_reference_files_sha256_verified": 1,
+  "public_assets": 448,
+  "core_public_assets": 441,
+  "optional_public_assets": 7,
+  "public_bytes": 297855750,
+  "era5_frames": 388,
+  "era5_samples_checked": 44320,
+  "storm_count": 4741,
+  "storm_track_points": 300956,
+  "ibtracs_samples_checked": 112,
+  "ace_years": 46,
+  "ace_scoring_slots": 73098,
+  "ace_synoptic_observations_matched": 151010,
+  "coastal_terrain_cells": 1440000,
+  "coolr_points": 361,
+  "imerg_finite_cells": 1273,
+  "worldcover_display_cells": 2250000,
+  "natural_earth_vector_invalid_geometry_counts": {
+    "ne_110m_coastline": 0,
+    "ne_110m_lakes": 0,
+    "ne_110m_land": 1,
+    "ne_110m_ocean": 0,
+    "ne_110m_rivers_lake_centerlines": 0
+  },
+  "basemap_textures": 2
+}

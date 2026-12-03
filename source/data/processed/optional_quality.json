@@ -1,0 +1,172 @@
+{
+  "datasets": {
+    "coolr": {
+      "status": "available",
+      "name": "NASA COOLR event-based landslide inventory",
+      "inventory": "Manual inventory of landslides in China, 2023-07-28",
+      "source_url": "https://gis.earthdata.nasa.gov/portal/rest/services/Landslides/COOLR_Events_Points/FeatureServer/0/query?f=geojson&geometry=117%2C23%2C121%2C28&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&where=event_date+%3E%3D+TIMESTAMP+%272023-07-27+00%3A00%3A00%27+AND+event_date+%3C+TIMESTAMP+%272023-07-31+00%3A00%3A00%27+AND+event_title+%3D+%27Manual+inventory+of+landslides+in+China%2C+2023-07-28%27&outFields=event_title%2Cevent_date%2Cevent_time%2Clandslide_category%2Csource_name%2Csource_link%2Ccitation&returnGeometry=true",
+      "documentation_url": "https://gpm.nasa.gov/applications/landslides/coolr",
+      "citation_doi": "10.1371/journal.pone.0218657",
+      "inventory_citations": [
+        "Soobitsky, R., 2023, Manual inventory of landslides in China, 2023-07-28. NASA GSFC. Juang CS, Stanley TA, and Kirschbaum DB. (2019). Using citizen science to expand the global map of landslides: Introducing the Cooperative Open Online Landslide Repository (COOLR). PLOS ONE. 14(7): e0218657. doi: 1371/journal.pone.0218657."
+      ],
+      "inventory_source_names": [
+        "International Disasters Charter"
+      ],
+      "crs": "EPSG:4326",
+      "query_envelope_wsen": [
+        117,
+        23,
+        121,
+        28
+      ],
+      "query_date_start_inclusive": "2023-07-27",
+      "query_date_end_exclusive": "2023-07-31",
+      "inventory_date": "2023-07-28",
+      "features": 361,
+      "use": "Locations manually mapped in the inventory. Source coverage is incomplete, and points do not establish occurrence time, unique causes, a vulnerability rate or absence elsewhere.",
+      "asset": {
+        "path": "data/raw/optional/NASA_COOLR_20230728_fujian_landslides.geojson",
+        "bytes": 275062,
+        "sha256": "1e49943a4db0e8ea342a6275b821ae4721090d5f890f85054e3eee2d34301b54"
+      },
+      "frontend_asset": {
+        "path": "public/data/optional/doksuri-landslides.json",
+        "bytes": 28184,
+        "sha256": "3bf71ee2d40fe3c2e7d8947c8218953feba4e0c168795e18f78df42c6d73b078"
+      },
+      "download_date_local": "2026-12-01",
+      "verified_date_local": "2026-12-01"
+    },
+    "dem": {
+      "status": "available",
+      "name": "Copernicus DEM GLO-30",
+      "version": "AWS Copernicus DEM 2021 release",
+      "source_url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N24_00_E118_00_DEM/Copernicus_DSM_COG_10_N24_00_E118_00_DEM.tif",
+      "documentation_url": "https://registry.opendata.aws/copernicus-dem/",
+      "citation_doi": "10.5270/ESA-c5d3d65",
+      "units": "m; digital surface model",
+      "license_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "credit": "© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+      "use": "Landfall-area topographic reference. Heights describe a digital surface model, not a measurement during the storm.",
+      "grid": {
+        "shape": [
+          3600,
+          3600
+        ],
+        "bounds": [
+          117.99986111111112,
+          24.000138888888888,
+          118.99986111111112,
+          25.000138888888888
+        ],
+        "crs": "EPSG:4326",
+        "pixel_degrees": [
+          0.0002777777777777778,
+          0.0002777777777777778
+        ],
+        "min_m": -16.308757781982422,
+        "max_m": 1171.98876953125
+      },
+      "asset": {
+        "path": "data/raw/optional/Copernicus_DSM_COG_10_N24_00_E118_00_DEM.tif",
+        "bytes": 19627671,
+        "sha256": "9b4f96fbe1f09a4ed64f8a8e8e49dad2e0b2eef17d3842692be252ee92e0c8a6"
+      },
+      "download_date_local": "2026-12-01",
+      "verified_date_local": "2026-12-01"
+    },
+    "imerg": {
+      "status": "available",
+      "name": "NASA GPM IMERG Early Run, NOAA AOML public mirror",
+      "version": "V06E",
+      "source_url": "https://erddap.aoml.noaa.gov/hdb/erddap/griddap/precipitation_2023.csv?precipitationCal%5B(2023-07-28T02:00:00Z)%5D%5B(23.05):1:(27.95)%5D%5B(117.05):1:(120.95)%5D",
+      "source_metadata_url": "https://erddap.aoml.noaa.gov/hdb/erddap/griddap/precipitation_2023.das",
+      "citation_doi": "10.5067/GPM/IMERG/3B-HH-E/06",
+      "time_utc": "2023-07-28T02:00:00Z",
+      "bounds_wsen": [
+        117,
+        23,
+        121,
+        28
+      ],
+      "grid": {
+        "dimensions_time_lat_lon": [
+          1,
+          50,
+          40
+        ],
+        "units": "mm/h",
+        "finite_values": 1273,
+        "missing_values": 727,
+        "min_mm_per_h": 0.00579834,
+        "max_mm_per_h": 38.5
+      },
+      "asset": {
+        "path": "data/raw/optional/NASA_GPM_IMERG_Early_v06E_20230728T0200Z_fujian.csv",
+        "bytes": 83367,
+        "sha256": "cfa53478b1c3a958798ebfead4a6fb1b6781dd4bf687ad6290510226b14554f2"
+      },
+      "nasa_v07_attempt": "HTTP Error 401: Unauthorized",
+      "use": "NOAA granule metadata identifies Early Run v06E, although the collection title says Final. The mirror marks native stored zeros as missing, so its missing values cannot be distinguished from actual dry cells. Keep the provider CSV missing mask and interpret rates cautiously.",
+      "download_date_local": "2026-12-01",
+      "verified_date_local": "2026-12-01"
+    },
+    "worldcover": {
+      "status": "available",
+      "name": "ESA WorldCover 10 m",
+      "version": "2021 v200",
+      "source_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E117_Map.tif",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "documentation_url": "https://esa-worldcover.org/en/data-access",
+      "citation_doi": "10.5281/zenodo.7254221",
+      "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "use": "2021 land-cover context. No resampling or class recoding, and no whole 3° tile download.",
+      "grid": {
+        "crs": "EPSG:4326",
+        "shape": [
+          6000,
+          6000
+        ],
+        "bounds": [
+          118.4,
+          24.5,
+          118.9,
+          25.0
+        ],
+        "pixel_degrees": [
+          8.333333333333333e-05,
+          8.333333333333333e-05
+        ],
+        "remote_tile_bytes": 74403833,
+        "range_blocks": 22,
+        "network_transfer_bytes_on_export": 5767168,
+        "category_pixel_counts": {
+          "10": 5553674,
+          "20": 818,
+          "30": 2348813,
+          "40": 2832664,
+          "50": 8096348,
+          "60": 1717885,
+          "80": 15437243,
+          "90": 3525,
+          "95": 9030
+        }
+      },
+      "asset": {
+        "path": "data/raw/optional/ESA_WorldCover_10m_2021_v200_jinjiang_subset.tif",
+        "bytes": 2443070,
+        "sha256": "f4d5dcac6a15b8bab7bfe380c274b00c091b3ad7b7c327eb69573bef1fed1840"
+      },
+      "download_date_local": "2026-12-01",
+      "verified_date_local": "2026-12-01"
+    }
+  },
+  "bounds_wsen": [
+    117,
+    23,
+    121,
+    28
+  ],
+  "verified_date_local": "2026-12-01"
+}

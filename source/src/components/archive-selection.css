@@ -1,0 +1,54 @@
+.track-mode-buttons { display: grid; grid-template-columns: 1fr; gap: 4px; margin-bottom: 10px; }
+.track-mode-buttons button, .node-buttons button {
+  min-height: 34px; border: 1px solid #34536a; border-radius: 5px;
+  background: #142536; color: #c6dbe9; font-size: 12px;
+}
+.track-mode-buttons button[aria-pressed=true] { border-color: #6bbac7; color: #d5f8fc; background: #1a3b46; }
+.track-mode-buttons button:disabled { color: #8ba1b1; opacity: .65; cursor: default; }
+.map-caption .selected-storm {
+  display: inline-flex; align-items: center; gap: 7px; max-width: 100%; margin-top: 8px; padding-left: 8px;
+  border: 1px solid #8e704a; border-radius: 6px; background: #152330f5;
+  color: #ffd48b; font: inherit; letter-spacing: 0; pointer-events: none;
+}
+.selected-storm [role=status] { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; padding: 4px 0; }
+.selected-storm strong { font-size: 13px; }
+.selected-storm small, .selected-storm em { font: 10px var(--mono); color: #c3d5de; }
+.selected-storm button, .close-pick {
+  min-height: 34px; min-width: 34px; border: 0; border-radius: 5px; background: transparent; display: grid; place-items: center; color: #d0dee8; pointer-events: auto;
+}
+.selected-storm button:hover, .close-pick:hover { color: white; background: #273946; }
+.node-buttons { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0; }
+.node-buttons button { display: flex; gap: 7px; align-items: center; padding: 0 8px; }
+.node-mark { width: 8px; height: 8px; border: 1px solid #152733; background: #83e7ed; display: inline-block; border-radius: 50%; }
+.node-mark.start { border: 0; border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.node-mark.peak { background: #ffce7a; border-radius: 0; transform: rotate(45deg); }
+.node-mark.end { background: #f2f7fd; border-radius: 0; }
+.storm-map-popup {
+  --popup-width: min(310px, calc(100% - 24px));
+  position: absolute; width: var(--popup-width); max-height: min(290px, 52%); z-index: 12;
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 8px; border: 1px solid #526d83; background: #101f2e; box-shadow: 0 8px 28px #03070cc2;
+}
+.popup-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 5px 2px 11px;
+  border-bottom: 1px solid #324b5d; color: #e5eff6; flex: none;
+}
+.popup-heading h3 { font-size: 14px; }
+.storm-candidates, .node-record { overflow-y: auto; overscroll-behavior: contain; }
+.storm-candidate { width: 100%; min-height: 47px; border: 0; background: #172a3b; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline; gap: 2px 5px; text-align: left; padding: 8px 11px; border-bottom: 1px solid #273e50; }
+.storm-candidate:hover, .storm-candidate:focus-visible { background: #203a4b; }
+.storm-candidate:focus-visible, .close-pick:focus-visible { outline-offset: -2px; }
+.storm-candidate strong { color: #ffdaa0; }
+.storm-candidate span { grid-row: 2; grid-column: 1 / -1; font-size: 12px; color: #b7cddb; }
+.storm-candidate small { font: 10px var(--mono); color: #adc6d9; }
+.node-record { padding: 8px 11px 10px; display: grid; gap: 5px; }
+.node-record dl { display: grid; gap: 5px; font-size: 12px; }
+.node-record dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
+.node-record dt { color: #b8cddc; }
+.node-record dd { margin: 0; font-family: var(--mono); }
+@media (max-width: 768px) {
+  .track-mode-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .track-mode-buttons button, .node-buttons button, .selected-storm button, .close-pick { min-height: 42px; }
+  .close-pick, .selected-storm button { min-width: 42px; }
+}

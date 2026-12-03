@@ -1,0 +1,53 @@
+{
+  "schema": "storm-atlas-terrain-1",
+  "source": "Copernicus DEM GLO-30",
+  "sourceUrl": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N24_00_E118_00_DEM/Copernicus_DSM_COG_10_N24_00_E118_00_DEM.tif",
+  "sourceDocumentationUrl": "https://dataspace.copernicus.eu/sites/default/files/media/files/2024-06/geo1988-copernicusdem-spe-002_producthandbook_i5.0.pdf",
+  "citationDoi": "10.5270/ESA-c5d3d65",
+  "verticalDatum": "EGM2008 (EPSG:3855) 源正高",
+  "ellipsoidReference": "WGS84 椭球高（h = H + N）",
+  "bounds": {
+    "west": 117.99986111111112,
+    "south": 24.000138888888888,
+    "east": 118.99986111111112,
+    "north": 25.000138888888888
+  },
+  "columns": 1200,
+  "rows": 1200,
+  "sourceArcSeconds": 1,
+  "displayArcSeconds": 3,
+  "displayGroundResolutionMeters": 93,
+  "minHeightMeters": 4.100332260131836,
+  "maxHeightMeters": 1172.5526123046875,
+  "transitionDegrees": 0.018,
+  "heightFile": "height.f32",
+  "hillshadeFile": "hillshade.png",
+  "encoding": "float32-le-row-major-north-first",
+  "credit": "© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+  "sampleType": "digital surface model",
+  "sourceOrthometricMeters": {
+    "min": -16.308757781982422,
+    "max": 1171.98876953125
+  },
+  "geoidCorrectionMeters": {
+    "min": 8.660537719726562,
+    "max": 14.45155143737793
+  },
+  "geoid": {
+    "sourceUrl": "https://cdn.proj.org/us_nga_egm08_25.tif",
+    "documentationUrl": "https://github.com/OSGeo/PROJ-data/blob/master/us_nga/us_nga_README.txt",
+    "license": "Public Domain",
+    "sha256": "fd2d9e784d4a7d3ad77367facef8828b657ba8a66a43eb888693ac4ff7e94b65",
+    "sourceETag": "\"c873f04972c6df1749dc7295028a0882-10\"",
+    "nativeArcMinutes": 2.5,
+    "bounds": [
+      117.89583333333329,
+      23.89583333333334,
+      119.10416666666661,
+      25.10416666666667
+    ],
+    "rangeBlocks": 4,
+    "transferredBytes": 1048576,
+    "remoteBytes": 80585622
+  }
+}

@@ -1,0 +1,3272 @@
+{
+  "created_date_local": "2026-12-01",
+  "local_timezone": "Asia/Shanghai",
+  "path_base": "本清单所在的 data 目录",
+  "download_date_notes": "已有文件沿用，首次下载日期未核实，download_date_local 记为 null。新下载文件填写本地日期。",
+  "datasets": [
+    {
+      "section": "4.1",
+      "name": "NOAA NCEI IBTrACS since1980",
+      "version": "v04r01",
+      "source_url": "https://www.ncei.noaa.gov/products/international-best-track-archive",
+      "citation_doi": "10.25921/82ty-9e16",
+      "method_citation_doi": "10.1175/2009BAMS2755.1",
+      "license": "CC0 1.0",
+      "license_listing_url": "https://catalog.data.gov/dataset/international-best-track-archive-for-climate-stewardship-ibtracs-project-version-4-01",
+      "spatial_coverage": "global, track positions",
+      "raw_time_coverage_utc": [
+        "1980-01-01T00:00:00Z",
+        "2026-11-24T06:00:00Z"
+      ],
+      "planned_calendar_years": [
+        1980,
+        2025
+      ],
+      "raw_observation_count": 312498,
+      "fields": {
+        "SID": null,
+        "SEASON": "year",
+        "BASIN": null,
+        "NAME": null,
+        "ISO_TIME": "UTC",
+        "LAT": "degrees_north",
+        "LON": "degrees_east",
+        "NATURE": null,
+        "WMO_WIND": "kt",
+        "WMO_PRES": "mb",
+        "WMO_AGENCY": null,
+        "USA_WIND": "kt",
+        "USA_PRES": "mb",
+        "TRACK_TYPE": null,
+        "STORM_SPEED": "kt",
+        "STORM_DIR": "degrees"
+      },
+      "quality_notes": "CSV 第二行为单位行。包含临时轨迹、缺测风速或气压，以及沿跨日界线路径的原始展开经度。1980–2025 年有 306541 条原始记录，未发现 SID 与 ISO_TIME 联合重复。",
+      "files": [
+        {
+          "path": "raw/ibtracs/ibtracs.since1980.list.v04r01.csv",
+          "bytes": 145416699,
+          "sha256": "5a99522789ec4c8581477cbe2bfdb4f231b27a0c9209c96c828cedee321b84fd",
+          "original_local_name": "01ibtracs.since1980.list.v04r01.csv",
+          "download_url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.since1980.list.v04r01.csv",
+          "download_date_local": null,
+          "verified_date_local": "2026-12-01"
+        }
+      ],
+      "frontend": {
+        "index": "public/data/ibtracs/index.json",
+        "partition": "UTC genesis year",
+        "bounds_degrees": {
+          "west": -180,
+          "south": -90,
+          "east": 180,
+          "north": 90
+        },
+        "coverage_years": [
+          1980,
+          2025
+        ],
+        "spatial_sampling": "原始最佳路径观测点",
+        "storm_count": 4741,
+        "track_point_count": 300956,
+        "genesis_definition": "First tropical or subtropical observation; assign its UTC calendar year, UTC month, position and basin. Preserve source SEASON separately.",
+        "intensity_definition": "Maximum USA_WIND (one minute; kt) and minimum USA_PRES (hPa) during tropical or subtropical phase. WMO quantities stored separately, no imputation.",
+        "missing_usa_wind_points": 47325,
+        "missing_usa_pressure_points": 144178,
+        "ace": {
+          "asset": {
+            "path": "public/data/ibtracs/ace.json",
+            "bytes": 859378,
+            "sha256": "79a0832412eb8fe535c9ab3e5d3d28b5f4a4b9d3e595a34795d3711ad3059e54"
+          },
+          "quality_report": {
+            "path": "data/processed/ace_quality.json",
+            "bytes": 67138,
+            "sha256": "0893f23d92880f05f9a7359c0186c59d14481af23708f90987d0944f07437560"
+          },
+          "unit": "10^4 kt^2",
+          "source_sha256": "5a99522789ec4c8581477cbe2bfdb4f231b27a0c9209c96c828cedee321b84fd",
+          "method": {
+            "formula": "sum(USA_WIND^2) / 10000 at exact 00, 06, 12, 18 UTC; threshold >=34 kt",
+            "wind": "IBTrACS USA_WIND alone (1-minute maximum sustained surface wind, kt). Only original intensity flags O or V in the first IFLAG character; no project interpolation or substitution.",
+            "phase": "IBTrACS combined NATURE TS (tropical) and SS (subtropical) are eligible. The 34-kt threshold also applies to TS/SS and unnamed systems. DS and ET do not contribute.",
+            "observedYear": "Each accepted synoptic observation is attributed to its UTC calendar year. December–January tracks contribute to each calendar year as appropriate.",
+            "pointBasin": "The audit uses raw IBTrACS BASIN at the synoptic time; absent slots have no known basin (UNK). The frontend basin filter selects a storm's genesis cohort, not a synoptic-position basin.",
+            "archiveSeason": "The input track's declared IBTrACS SEASON is kept separate from both UTC genesis and observation years. Audit season groups sum only within the archive's 1980–2025 observation window.",
+            "trackSelection": "Uses the existing canonical SID and track observations, with priority main > US-PROVISIONAL > PROVISIONAL. The same SID and time contribute at most once; spur tracks are excluded.",
+            "coverage": "A numeric partial value is the sum of known accepted terms and a lower bound for omitted eligible terms, conditional on the archived tracks, source values and phase rule. Zero requires at least one evaluated eligible wind. Null means no such wind is available, including short tracks without an eligible synoptic observation. Known subthreshold winds count as covered; undocumented synoptic times inside the selected track span, missing USA wind, non-original USA intensity, and undetermined storm phase are distinct.",
+            "phaseUncertainty": "An unclassified or mixed phase is counted as unresolved when an original USA wind below 34 kt cannot rule out an ACE contribution. Such rows are never scored.",
+            "scope": "1980–2025 UTC observations on displayed IBTrACS SIDs only. Provisional tracks are counted separately. Coverage describes the retained tracks, not omissions or uncertainty outside their archived spans. This derived series is distinct from agency season statistics and omits missing or unresolved terms.",
+            "sources": {
+              "definition": "https://www.cpc.ncep.noaa.gov/products/outlooks/Background.html",
+              "subtropical_definition": "https://www.aoml.noaa.gov/hrd/tcfaq/F2.html",
+              "columns": "https://www.ncei.noaa.gov/sites/default/files/2025-09/IBTrACS_v04r01_column_documentation.pdf",
+              "technical": "https://www.ncei.noaa.gov/sites/default/files/2025-04/IBTrACS_version4r01_Technical_Details.pdf",
+              "ibtracs_doi": "https://doi.org/10.25921/82ty-9e16"
+            }
+          },
+          "sids_by_coverage": {
+            "complete": 2409,
+            "partial": 1938,
+            "unavailable": 394
+          },
+          "total": {
+            "ace": 34406.987,
+            "evaluatedSlots": 105385,
+            "scoringSlots": 73098,
+            "missingWindSlots": 11599,
+            "unverifiedWindSlots": 70,
+            "uncertainPhaseSlots": 5581,
+            "missingSynopticSlots": 0
+          }
+        }
+      }
+    },
+    {
+      "section": "4.2",
+      "name": "ERA5 杜苏芮区域单层数据",
+      "version": "ERA5 reanalysis",
+      "source_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels",
+      "citation_doi": "10.24381/cds.adbb2d47",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "bounds_degrees": {
+        "west": 100,
+        "south": 5,
+        "east": 145,
+        "north": 45
+      },
+      "grid_step_degrees": 0.25,
+      "grid_size_lat_lon": [
+        161,
+        181
+      ],
+      "time_coverage_utc": [
+        "2023-07-20T00:00:00Z",
+        "2023-07-30T23:00:00Z"
+      ],
+      "time_step_hours": 1,
+      "time_count": 264,
+      "fields": {
+        "u10": "m s-1",
+        "v10": "m s-1",
+        "msl": "Pa",
+        "sp": "Pa",
+        "tcc": "1",
+        "sst": "K",
+        "tp": "m"
+      },
+      "quality_notes": "ZIP 的 CRC 校验通过，两个 NetCDF 归档成员与解压文件的 SHA-256 一致。SST 每个时次有同一组 11242 个固定掩膜网格，其余六个变量均为有限值。",
+      "files": [
+        {
+          "path": "raw/era5/era5_doksuri_single_levels_20230720_20230730.zip",
+          "bytes": 80896253,
+          "sha256": "f8315efc99f31fc4cde28d7ca49b9568e656911be04fe3b4b1cd10c54864e074",
+          "original_local_name": "47ce35d4323afc6968d2cd686ea3ab55.zip",
+          "download_url": null,
+          "download_date_local": null,
+          "verified_date_local": "2026-12-01"
+        },
+        {
+          "path": "raw/era5/era5_doksuri_single_levels_instant_20230720_20230730.nc",
+          "bytes": 71161242,
+          "sha256": "c741df8fc8e7c3d7115a581a757caa221a21315d3bc802f671c5dd9729e552db",
+          "original_local_name": "02/data_stream-oper_stepType-instant.nc",
+          "download_url": null,
+          "download_date_local": null,
+          "verified_date_local": "2026-12-01"
+        },
+        {
+          "path": "raw/era5/era5_doksuri_single_levels_accum_20230720_20230730.nc",
+          "bytes": 9722352,
+          "sha256": "2854ac4f2e873773944a016a5dfd426e568018ea90df80cdf723b5084b4dc86f",
+          "original_local_name": "02/data_stream-oper_stepType-accum.nc",
+          "download_url": null,
+          "download_date_local": null,
+          "verified_date_local": "2026-12-01"
+        }
+      ],
+      "frontend": {
+        "index": "public/data/era5/index.json",
+        "format": "LE float32, field-major, north-to-south, NaN for missing",
+        "datasets": {
+          "regional": {
+            "source": "ERA5 single levels / Copernicus C3S",
+            "source_grid_spacing_degrees": 0.25,
+            "browser_grid": {
+              "lon0": 100.0,
+              "lat0": 45.0,
+              "dx": 0.25,
+              "dy": -0.25,
+              "nx": 181,
+              "ny": 161,
+              "wrap": false
+            },
+            "time_coverage_utc": [
+              "2023-07-20T00:00:00Z",
+              "2023-07-30T23:00:00Z"
+            ],
+            "step_hours": 1,
+            "frames": 264,
+            "bytes_per_frame": 815948,
+            "fields": {
+              "u": {
+                "units": "m/s",
+                "finite": 7693224,
+                "missing": 0,
+                "minimum": -32.09452819824219,
+                "maximum": 26.52325439453125
+              },
+              "v": {
+                "units": "m/s",
+                "finite": 7693224,
+                "missing": 0,
+                "minimum": -28.253890991210938,
+                "maximum": 31.478469848632812
+              },
+              "mslp": {
+                "units": "Pa",
+                "finite": 7693224,
+                "missing": 0,
+                "minimum": 96030.25,
+                "maximum": 102663.25
+              },
+              "precip": {
+                "units": "mm",
+                "finite": 7693224,
+                "missing": 0,
+                "minimum": 0.0,
+                "maximum": 36.141395568847656
+              },
+              "cloud": {
+                "units": "1",
+                "finite": 7693224,
+                "missing": 0,
+                "minimum": 0.0,
+                "maximum": 1.0
+              },
+              "sst": {
+                "units": "K",
+                "finite": 4725336,
+                "missing": 2967888,
+                "minimum": 287.940673828125,
+                "maximum": 308.39599609375
+              },
+              "sp": {
+                "units": "Pa",
+                "finite": 7693224,
+                "missing": 0,
+                "minimum": 58910.53515625,
+                "maximum": 102432.359375
+              }
+            },
+            "below_ground_cells": 0,
+            "cells_missing_surface_pressure": 0,
+            "sampled_float_values": 36960,
+            "max_sample_abs_difference": 0
+          }
+        },
+        "processing": {
+          "source": "https://confluence.ecmwf.int/pages/viewpage.action?pageId=216494709",
+          "method": "ERA5 total precipitation is the one-hour accumulation ending at valid_time. Multiply metres of water equivalent by 1000 for millimetres. The 00 UTC accumulation covers the preceding day’s final hour."
+        }
+      }
+    },
+    {
+      "section": "4.2",
+      "name": "ERA5 全球 10 米风场快照",
+      "version": "ARCO-ERA5 store v3 (Zarr format 2)",
+      "source_url": "gs://gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3",
+      "source_metadata_url": "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/.zmetadata",
+      "source_documentation_url": "https://github.com/google-research/arco-era5#analysis-ready-data",
+      "source_stable_coverage_utc": [
+        "1940-01-01",
+        "2026-07-31"
+      ],
+      "source_last_updated_utc": "2026-11-30 10:55:58.517866+00:00",
+      "citation_doi": "10.24381/cds.adbb2d47",
+      "method_citation_doi": "10.1002/qj.3803",
+      "mirror_citation_url": "https://ams.confex.com/ams/103ANNUAL/meetingapp.cgi/Paper/415842",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "bounds_degrees": {
+        "west": -180,
+        "south": -90,
+        "east": 180,
+        "north": 90
+      },
+      "longitude_coordinate_extent_degrees_east": [
+        0,
+        359.75
+      ],
+      "grid_step_degrees": 0.25,
+      "grid_size_lat_lon": [
+        721,
+        1440
+      ],
+      "time_utc": [
+        "2023-07-27T00:00:00Z",
+        "2023-07-27T06:00:00Z",
+        "2023-07-27T12:00:00Z",
+        "2023-07-27T18:00:00Z"
+      ],
+      "fields": {
+        "u10": "m s-1",
+        "v10": "m s-1"
+      },
+      "downloaded_field_objects": [
+        "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/10m_u_component_of_wind/1083168.0.0",
+        "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/10m_u_component_of_wind/1083174.0.0",
+        "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/10m_u_component_of_wind/1083180.0.0",
+        "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/10m_u_component_of_wind/1083186.0.0",
+        "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/10m_v_component_of_wind/1083168.0.0",
+        "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/10m_v_component_of_wind/1083174.0.0",
+        "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/10m_v_component_of_wind/1083180.0.0",
+        "https://storage.googleapis.com/gcp-public-data-arco-era5/ar/full_37-1h-0p25deg-chunk-1.zarr-v3/10m_v_component_of_wind/1083186.0.0"
+      ],
+      "source_selection_notes": "默认 .cdsapirc 和 CDSAPI_ 环境变量均未发现。任务书所列 WeatherBench 2 两个版本止于 2023-01-10。采用可匿名访问且覆盖目标时次的 ARCO-ERA5；如后续需要使用 CDS API，可登录 CDS，在数据集页接受条款，并按 API 指引配置个人令牌。",
+      "cds_api_setup_url": "https://cds.climate.copernicus.eu/how-to-api",
+      "weatherbench2_catalog_url": "https://weatherbench2.readthedocs.io/en/latest/data-guide.html#era5",
+      "local_processing": "先校验一个时次，再读取其余三个时次。选取 8 个风场数据块及必要坐标，保留源网格和源数值，使用 NetCDF-4 无损编码。",
+      "quality_notes": "两分量全网格无缺测。逐值比对四时次与 CDS 区域档案重叠区，每分量 116564 个网格值，U、V 最大绝对差分别为 0.00039387 和 0.00041771 m/s。",
+      "files": [
+        {
+          "path": "raw/era5/era5_global_10m_wind_20230727.nc",
+          "bytes": 24878186,
+          "sha256": "92004beebe6dc2048dd1396bc1a23423f978991ad5dc361a9c383f732c9e1bec",
+          "original_local_name": null,
+          "download_url": null,
+          "download_date_local": "2026-12-01",
+          "verified_date_local": "2026-12-01"
+        }
+      ],
+      "frontend": {
+        "index": "public/data/era5/index.json",
+        "format": "LE float32, field-major, north-to-south, NaN for missing",
+        "datasets": {
+          "global": {
+            "source": "Google Research ARCO-ERA5 / Copernicus C3S",
+            "source_grid_spacing_degrees": 0.25,
+            "browser_grid": {
+              "lon0": -180.0,
+              "lat0": 90.0,
+              "dx": 0.5,
+              "dy": -0.5,
+              "nx": 720,
+              "ny": 361,
+              "wrap": true
+            },
+            "time_coverage_utc": [
+              "2023-07-27T00:00:00Z",
+              "2023-07-27T18:00:00Z"
+            ],
+            "step_hours": 6,
+            "frames": 4,
+            "bytes_per_frame": 2079360,
+            "fields": {
+              "u": {
+                "units": "m/s",
+                "finite": 1039680,
+                "missing": 0,
+                "minimum": -23.166473388671875,
+                "maximum": 26.053237915039062
+              },
+              "v": {
+                "units": "m/s",
+                "finite": 1039680,
+                "missing": 0,
+                "minimum": -22.191864013671875,
+                "maximum": 24.68421745300293
+              }
+            },
+            "below_ground_cells": 0,
+            "cells_missing_surface_pressure": 0,
+            "sampled_float_values": 160,
+            "max_sample_abs_difference": 0
+          }
+        },
+        "processing": "Retain source values at coincident 0.5° nodes, every second longitude and latitude. Retain both poles and one longitude sample at the seam."
+      }
+    },
+    {
+      "section": "4.3",
+      "name": "ERA5 杜苏芮区域气压层数据",
+      "version": "ERA5 reanalysis",
+      "source_url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-pressure-levels",
+      "citation_doi": "10.24381/cds.bd0915c6",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "bounds_degrees": {
+        "west": 100,
+        "south": 5,
+        "east": 145,
+        "north": 45
+      },
+      "grid_step_degrees": 0.25,
+      "grid_size_lat_lon": [
+        161,
+        181
+      ],
+      "time_coverage_utc": [
+        "2023-07-24T00:00:00Z",
+        "2023-07-28T23:00:00Z"
+      ],
+      "time_step_hours": 1,
+      "time_count": 120,
+      "pressure_levels_hpa": [
+        850,
+        500,
+        200
+      ],
+      "fields": {
+        "u": "m s-1",
+        "v": "m s-1",
+        "z": "m2 s-2",
+        "t": "K",
+        "w": "Pa s-1"
+      },
+      "quality_notes": "120 个时次覆盖全部 40 个所需的三小时时次。所有变量为有限值。气压层和区域单层的经纬网一致，所需时次均可匹配地表气压。",
+      "files": [
+        {
+          "path": "raw/era5/era5_doksuri_pressure_levels_20230724_20230728.nc",
+          "bytes": 100032312,
+          "sha256": "fe4f4a8cc100211a07165c9b2c4efc0cde6b2595af9982369926fb4546a8f195",
+          "original_local_name": "ef037b525682f3937d9ea39ff86b37be.nc",
+          "download_url": null,
+          "download_date_local": null,
+          "verified_date_local": "2026-12-01"
+        }
+      ],
+      "frontend": {
+        "index": "public/data/era5/index.json",
+        "format": "LE float32, field-major, north-to-south, NaN for missing",
+        "datasets": {
+          "850": {
+            "source": "ERA5 pressure levels / Copernicus C3S",
+            "source_grid_spacing_degrees": 0.25,
+            "browser_grid": {
+              "lon0": 100.0,
+              "lat0": 45.0,
+              "dx": 0.25,
+              "dy": -0.25,
+              "nx": 181,
+              "ny": 161,
+              "wrap": false
+            },
+            "time_coverage_utc": [
+              "2023-07-24T00:00:00Z",
+              "2023-07-28T21:00:00Z"
+            ],
+            "step_hours": 3,
+            "frames": 40,
+            "bytes_per_frame": 349692,
+            "fields": {
+              "u": {
+                "units": "m/s",
+                "finite": 1099074,
+                "missing": 66566,
+                "minimum": -51.328460693359375,
+                "maximum": 42.70530700683594
+              },
+              "v": {
+                "units": "m/s",
+                "finite": 1099074,
+                "missing": 66566,
+                "minimum": -43.716644287109375,
+                "maximum": 52.95213317871094
+              },
+              "height": {
+                "units": "m",
+                "finite": 1099074,
+                "missing": 66566,
+                "minimum": 1078.320068359375,
+                "maximum": 1580.4278564453125
+              }
+            },
+            "below_ground_cells": 66566,
+            "cells_missing_surface_pressure": 0,
+            "sampled_float_values": 2400,
+            "max_sample_abs_difference": 0
+          },
+          "500": {
+            "source": "ERA5 pressure levels / Copernicus C3S",
+            "source_grid_spacing_degrees": 0.25,
+            "browser_grid": {
+              "lon0": 100.0,
+              "lat0": 45.0,
+              "dx": 0.25,
+              "dy": -0.25,
+              "nx": 181,
+              "ny": 161,
+              "wrap": false
+            },
+            "time_coverage_utc": [
+              "2023-07-24T00:00:00Z",
+              "2023-07-28T21:00:00Z"
+            ],
+            "step_hours": 3,
+            "frames": 40,
+            "bytes_per_frame": 349692,
+            "fields": {
+              "u": {
+                "units": "m/s",
+                "finite": 1165640,
+                "missing": 0,
+                "minimum": -41.75596618652344,
+                "maximum": 40.67704772949219
+              },
+              "v": {
+                "units": "m/s",
+                "finite": 1165640,
+                "missing": 0,
+                "minimum": -35.06852722167969,
+                "maximum": 42.30845642089844
+              },
+              "height": {
+                "units": "m",
+                "finite": 1165640,
+                "missing": 0,
+                "minimum": 5584.52001953125,
+                "maximum": 5950.83935546875
+              }
+            },
+            "below_ground_cells": 0,
+            "cells_missing_surface_pressure": 0,
+            "sampled_float_values": 2400,
+            "max_sample_abs_difference": 0
+          },
+          "200": {
+            "source": "ERA5 pressure levels / Copernicus C3S",
+            "source_grid_spacing_degrees": 0.25,
+            "browser_grid": {
+              "lon0": 100.0,
+              "lat0": 45.0,
+              "dx": 0.25,
+              "dy": -0.25,
+              "nx": 181,
+              "ny": 161,
+              "wrap": false
+            },
+            "time_coverage_utc": [
+              "2023-07-24T00:00:00Z",
+              "2023-07-28T21:00:00Z"
+            ],
+            "step_hours": 3,
+            "frames": 40,
+            "bytes_per_frame": 349692,
+            "fields": {
+              "u": {
+                "units": "m/s",
+                "finite": 1165640,
+                "missing": 0,
+                "minimum": -34.04583740234375,
+                "maximum": 54.21234130859375
+              },
+              "v": {
+                "units": "m/s",
+                "finite": 1165640,
+                "missing": 0,
+                "minimum": -41.3924560546875,
+                "maximum": 35.06782531738281
+              },
+              "height": {
+                "units": "m",
+                "finite": 1165640,
+                "missing": 0,
+                "minimum": 12173.9267578125,
+                "maximum": 12615.9736328125
+              }
+            },
+            "below_ground_cells": 0,
+            "cells_missing_surface_pressure": 0,
+            "sampled_float_values": 2400,
+            "max_sample_abs_difference": 0
+          }
+        },
+        "processing": {
+          "gravity_m_s2": 9.80665,
+          "method": "Divide geopotential by standard gravity for geopotential height. Mark pressure-layer cells missing when surface pressure is lower than level pressure or missing at the same hour and grid cell."
+        }
+      }
+    },
+    {
+      "section": "4.4",
+      "name": "Natural Earth 基础地理数据",
+      "license": "Public domain",
+      "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "credit": "Made with Natural Earth",
+      "vector_catalog_url": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/",
+      "vector_layers": [
+        {
+          "name": "Natural Earth coastline",
+          "version": "4.1.0",
+          "source_scale": "1:110,000,000",
+          "spatial_coverage": "global",
+          "crs": "EPSG:4326",
+          "file": {
+            "path": "raw/natural_earth/ne_110m_coastline.zip",
+            "bytes": 85352,
+            "sha256": "664449b39070027e882abb295974d182afec18ca21107273d17e9e8bf6f64817",
+            "original_local_name": "ne_110m_coastline.zip",
+            "download_url": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_coastline.zip",
+            "download_date_local": null,
+            "verified_date_local": "2026-12-01"
+          }
+        },
+        {
+          "name": "Natural Earth ocean",
+          "version": "4.1.0",
+          "source_scale": "1:110,000,000",
+          "spatial_coverage": "global",
+          "crs": "EPSG:4326",
+          "file": {
+            "path": "raw/natural_earth/ne_110m_ocean.zip",
+            "bytes": 67461,
+            "sha256": "69defc462d126f2dca698f14da6771f491254b23ba81fbb7c5ae5fbe0bce3fa0",
+            "original_local_name": "ne_110m_ocean.zip",
+            "download_url": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_ocean.zip",
+            "download_date_local": null,
+            "verified_date_local": "2026-12-01"
+          }
+        },
+        {
+          "name": "Natural Earth land",
+          "version": "4.1.0",
+          "source_scale": "1:110,000,000",
+          "spatial_coverage": "global",
+          "crs": "EPSG:4326",
+          "file": {
+            "path": "raw/natural_earth/ne_110m_land.zip",
+            "bytes": 69700,
+            "sha256": "1926c621afd6ac67c3f36639bb1236134a48d82226dc675d3e3df53d02d2a3de",
+            "original_local_name": null,
+            "download_url": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip",
+            "download_date_local": "2026-12-01",
+            "verified_date_local": "2026-12-01"
+          }
+        },
+        {
+          "name": "Natural Earth lakes",
+          "version": "5.0.0",
+          "source_scale": "1:110,000,000",
+          "spatial_coverage": "global",
+          "crs": "EPSG:4326",
+          "file": {
+            "path": "raw/natural_earth/ne_110m_lakes.zip",
+            "bytes": 23622,
+            "sha256": "f2eed3c738a93010770acb0ba44273ea6a83b053641588bc902d9d6fd1cdafcb",
+            "original_local_name": null,
+            "download_url": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_lakes.zip",
+            "download_date_local": "2026-12-01",
+            "verified_date_local": "2026-12-01"
+          }
+        },
+        {
+          "name": "Natural Earth rivers_lake_centerlines",
+          "version": "5.0.0",
+          "source_scale": "1:110,000,000",
+          "spatial_coverage": "global",
+          "crs": "EPSG:4326",
+          "file": {
+            "path": "raw/natural_earth/ne_110m_rivers_lake_centerlines.zip",
+            "bytes": 30879,
+            "sha256": "1a010128c0801de738307eda7fd0ad3533a5985bc7e223c6640bdd749495f655",
+            "original_local_name": null,
+            "download_url": "https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_rivers_lake_centerlines.zip",
+            "download_date_local": "2026-12-01",
+            "verified_date_local": "2026-12-01"
+          }
+        }
+      ],
+      "raster": {
+        "name": "Natural Earth II with Shaded Relief and Water",
+        "version": "3.2.0",
+        "source_url": "https://www.naturalearthdata.com/downloads/50m-natural-earth-2/50m-natural-earth-ii-with-shaded-relief-and-water/",
+        "source_scale": "1:50,000,000",
+        "width_pixels": 10800,
+        "height_pixels": 5400,
+        "bounds_degrees": {
+          "west": -180,
+          "south": -90,
+          "east": 180,
+          "north": 90
+        },
+        "grid_step_degrees": 0.03333333333333333,
+        "crs": "EPSG:4326",
+        "tfw_coefficients": [
+          0.03333333333333,
+          0.0,
+          0.0,
+          -0.03333333333333,
+          -179.98333333333332,
+          89.98333333333333
+        ],
+        "file": {
+          "path": "raw/natural_earth/NE2_50M_SR_W.zip",
+          "bytes": 88903451,
+          "sha256": "7e0e07089b699a3cccad98dd1b2446390d8e3f8c5006359d477a329cebcafaa9",
+          "original_local_name": null,
+          "download_url": "https://naturalearth.s3.amazonaws.com/50m_raster/NE2_50M_SR_W.zip",
+          "download_date_local": "2026-12-01",
+          "verified_date_local": "2026-12-01"
+        }
+      },
+      "quality_notes": "使用 ZIP CRC 校验并检查矢量组件。GeoTIFF 内嵌 EPSG:4326，其网格参数与随附 TFW 一致。矢量版本采用包内 VERSION.txt。",
+      "frontend": {
+        "size": [
+          4096,
+          2048
+        ],
+        "crs": "EPSG:4326",
+        "bounds": [
+          -180,
+          -90,
+          180,
+          90
+        ],
+        "processing": "对原始全球 GeoTIFF 平均重采样，自然晕渲保留原色，深色底图应用分类调色和亮度压缩。",
+        "webp_assets": [
+          {
+            "path": "public/textures/earth-natural.webp",
+            "bytes": 1204404,
+            "sha256": "79048a334bf888686df51ea6235985e2cd54f8e12b50fc414b401971f9104066"
+          },
+          {
+            "path": "public/textures/earth-dark.webp",
+            "bytes": 319272,
+            "sha256": "75ec6311bc7e08807069e4ea4c54697f1643a32629b2b1c13fb4557b3763beb9"
+          }
+        ]
+      }
+    },
+    {
+      "section": "4.5",
+      "name": "可选扩展数据",
+      "status": "核心功能验收后，东南沿海案例已获取 4 类可选资料",
+      "optional_assets": {
+        "coolr": {
+          "status": "available",
+          "name": "NASA COOLR event-based landslide inventory",
+          "inventory": "Manual inventory of landslides in China, 2023-07-28",
+          "source_url": "https://gis.earthdata.nasa.gov/portal/rest/services/Landslides/COOLR_Events_Points/FeatureServer/0/query?f=geojson&geometry=117%2C23%2C121%2C28&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&where=event_date+%3E%3D+TIMESTAMP+%272023-07-27+00%3A00%3A00%27+AND+event_date+%3C+TIMESTAMP+%272023-07-31+00%3A00%3A00%27+AND+event_title+%3D+%27Manual+inventory+of+landslides+in+China%2C+2023-07-28%27&outFields=event_title%2Cevent_date%2Cevent_time%2Clandslide_category%2Csource_name%2Csource_link%2Ccitation&returnGeometry=true",
+          "documentation_url": "https://gpm.nasa.gov/applications/landslides/coolr",
+          "citation_doi": "10.1371/journal.pone.0218657",
+          "inventory_citations": [
+            "Soobitsky, R., 2023, Manual inventory of landslides in China, 2023-07-28. NASA GSFC. Juang CS, Stanley TA, and Kirschbaum DB. (2019). Using citizen science to expand the global map of landslides: Introducing the Cooperative Open Online Landslide Repository (COOLR). PLOS ONE. 14(7): e0218657. doi: 1371/journal.pone.0218657."
+          ],
+          "inventory_source_names": [
+            "International Disasters Charter"
+          ],
+          "crs": "EPSG:4326",
+          "query_envelope_wsen": [
+            117,
+            23,
+            121,
+            28
+          ],
+          "query_date_start_inclusive": "2023-07-27",
+          "query_date_end_exclusive": "2023-07-31",
+          "inventory_date": "2023-07-28",
+          "features": 361,
+          "use": "Locations manually mapped in the inventory. Source coverage is incomplete, and points do not establish occurrence time, unique causes, a vulnerability rate or absence elsewhere.",
+          "asset": {
+            "path": "data/raw/optional/NASA_COOLR_20230728_fujian_landslides.geojson",
+            "bytes": 275062,
+            "sha256": "1e49943a4db0e8ea342a6275b821ae4721090d5f890f85054e3eee2d34301b54"
+          },
+          "frontend_asset": {
+            "path": "public/data/optional/doksuri-landslides.json",
+            "bytes": 28184,
+            "sha256": "3bf71ee2d40fe3c2e7d8947c8218953feba4e0c168795e18f78df42c6d73b078"
+          },
+          "download_date_local": "2026-12-01",
+          "verified_date_local": "2026-12-01"
+        },
+        "dem": {
+          "status": "available",
+          "name": "Copernicus DEM GLO-30",
+          "version": "AWS Copernicus DEM 2021 release",
+          "source_url": "https://copernicus-dem-30m.s3.eu-central-1.amazonaws.com/Copernicus_DSM_COG_10_N24_00_E118_00_DEM/Copernicus_DSM_COG_10_N24_00_E118_00_DEM.tif",
+          "documentation_url": "https://registry.opendata.aws/copernicus-dem/",
+          "citation_doi": "10.5270/ESA-c5d3d65",
+          "units": "m; digital surface model",
+          "license_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+          "credit": "© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+          "use": "Landfall-area topographic reference. Heights describe a digital surface model, not a measurement during the storm.",
+          "grid": {
+            "shape": [
+              3600,
+              3600
+            ],
+            "bounds": [
+              117.99986111111112,
+              24.000138888888888,
+              118.99986111111112,
+              25.000138888888888
+            ],
+            "crs": "EPSG:4326",
+            "pixel_degrees": [
+              0.0002777777777777778,
+              0.0002777777777777778
+            ],
+            "min_m": -16.308757781982422,
+            "max_m": 1171.98876953125
+          },
+          "asset": {
+            "path": "data/raw/optional/Copernicus_DSM_COG_10_N24_00_E118_00_DEM.tif",
+            "bytes": 19627671,
+            "sha256": "9b4f96fbe1f09a4ed64f8a8e8e49dad2e0b2eef17d3842692be252ee92e0c8a6"
+          },
+          "download_date_local": "2026-12-01",
+          "verified_date_local": "2026-12-01"
+        },
+        "imerg": {
+          "status": "available",
+          "name": "NASA GPM IMERG Early Run, NOAA AOML public mirror",
+          "version": "V06E",
+          "source_url": "https://erddap.aoml.noaa.gov/hdb/erddap/griddap/precipitation_2023.csv?precipitationCal%5B(2023-07-28T02:00:00Z)%5D%5B(23.05):1:(27.95)%5D%5B(117.05):1:(120.95)%5D",
+          "source_metadata_url": "https://erddap.aoml.noaa.gov/hdb/erddap/griddap/precipitation_2023.das",
+          "citation_doi": "10.5067/GPM/IMERG/3B-HH-E/06",
+          "time_utc": "2023-07-28T02:00:00Z",
+          "bounds_wsen": [
+            117,
+            23,
+            121,
+            28
+          ],
+          "grid": {
+            "dimensions_time_lat_lon": [
+              1,
+              50,
+              40
+            ],
+            "units": "mm/h",
+            "finite_values": 1273,
+            "missing_values": 727,
+            "min_mm_per_h": 0.00579834,
+            "max_mm_per_h": 38.5
+          },
+          "asset": {
+            "path": "data/raw/optional/NASA_GPM_IMERG_Early_v06E_20230728T0200Z_fujian.csv",
+            "bytes": 83367,
+            "sha256": "cfa53478b1c3a958798ebfead4a6fb1b6781dd4bf687ad6290510226b14554f2"
+          },
+          "nasa_v07_attempt": "HTTP Error 401: Unauthorized",
+          "use": "NOAA granule metadata identifies Early Run v06E, although the collection title says Final. The mirror marks native stored zeros as missing, so its missing values cannot be distinguished from actual dry cells. Keep the provider CSV missing mask and interpret rates cautiously.",
+          "download_date_local": "2026-12-01",
+          "verified_date_local": "2026-12-01"
+        },
+        "worldcover": {
+          "status": "available",
+          "name": "ESA WorldCover 10 m",
+          "version": "2021 v200",
+          "source_url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24E117_Map.tif",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "documentation_url": "https://esa-worldcover.org/en/data-access",
+          "citation_doi": "10.5281/zenodo.7254221",
+          "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+          "use": "2021 land-cover context. No resampling or class recoding, and no whole 3° tile download.",
+          "grid": {
+            "crs": "EPSG:4326",
+            "shape": [
+              6000,
+              6000
+            ],
+            "bounds": [
+              118.4,
+              24.5,
+              118.9,
+              25.0
+            ],
+            "pixel_degrees": [
+              8.333333333333333e-05,
+              8.333333333333333e-05
+            ],
+            "remote_tile_bytes": 74403833,
+            "range_blocks": 22,
+            "network_transfer_bytes_on_export": 5767168,
+            "category_pixel_counts": {
+              "10": 5553674,
+              "20": 818,
+              "30": 2348813,
+              "40": 2832664,
+              "50": 8096348,
+              "60": 1717885,
+              "80": 15437243,
+              "90": 3525,
+              "95": 9030
+            }
+          },
+          "asset": {
+            "path": "data/raw/optional/ESA_WorldCover_10m_2021_v200_jinjiang_subset.tif",
+            "bytes": 2443070,
+            "sha256": "f4d5dcac6a15b8bab7bfe380c274b00c091b3ad7b7c327eb69573bef1fed1840"
+          },
+          "download_date_local": "2026-12-01",
+          "verified_date_local": "2026-12-01"
+        }
+      },
+      "quality_report": "data/processed/optional_quality.json",
+      "scope": "福建晋江及东南沿海案例，限定时空范围。可选条目未计入 12 个核心来源文件的完整性门槛。",
+      "optional_asset_path_base": "项目根目录",
+      "frontend_validation": {
+        "raw_inputs_verified": {
+          "coolr": {
+            "path": "data/raw/optional/NASA_COOLR_20230728_fujian_landslides.geojson",
+            "bytes": 275062,
+            "sha256": "1e49943a4db0e8ea342a6275b821ae4721090d5f890f85054e3eee2d34301b54"
+          },
+          "dem": {
+            "path": "data/raw/optional/Copernicus_DSM_COG_10_N24_00_E118_00_DEM.tif",
+            "bytes": 19627671,
+            "sha256": "9b4f96fbe1f09a4ed64f8a8e8e49dad2e0b2eef17d3842692be252ee92e0c8a6"
+          },
+          "imerg": {
+            "path": "data/raw/optional/NASA_GPM_IMERG_Early_v06E_20230728T0200Z_fujian.csv",
+            "bytes": 83367,
+            "sha256": "cfa53478b1c3a958798ebfead4a6fb1b6781dd4bf687ad6290510226b14554f2"
+          },
+          "worldcover": {
+            "path": "data/raw/optional/ESA_WorldCover_10m_2021_v200_jinjiang_subset.tif",
+            "bytes": 2443070,
+            "sha256": "f4d5dcac6a15b8bab7bfe380c274b00c091b3ad7b7c327eb69573bef1fed1840"
+          }
+        },
+        "quality_reports": [
+          "data/processed/optional_quality.json",
+          "data/processed/terrain_quality.json",
+          "data/processed/coastal_imagery_quality.json"
+        ],
+        "frontend": {
+          "coolr": [
+            {
+              "path": "public/data/optional/doksuri-landslides.json",
+              "bytes": 28184,
+              "sha256": "3bf71ee2d40fe3c2e7d8947c8218953feba4e0c168795e18f78df42c6d73b078"
+            }
+          ],
+          "terrain": {
+            "assets": [
+              {
+                "path": "public/data/optional/terrain/terrain.json",
+                "bytes": 2083,
+                "sha256": "6687a1d8385cb83f63e5f83bac359beafaa72f11da49544fa18473383ba29a40"
+              },
+              {
+                "path": "public/data/optional/terrain/height.f32",
+                "bytes": 5760000,
+                "sha256": "9ea15438c7ed2255a5d3cbb5d7dd1ca2a0aead49e2b8ac76d54f9a03eaaa66f0"
+              },
+              {
+                "path": "public/data/optional/terrain/hillshade.png",
+                "bytes": 677955,
+                "sha256": "19a6e96c3598e7beaecbcc6b69635a5af025faa0b341e5749c33bb21c6d699f0"
+              }
+            ],
+            "geoid_input": {
+              "path": "data/intermediate/terrain/egm2008_jinjiang.tif",
+              "bytes": 4212,
+              "sha256": "fd2d9e784d4a7d3ad77367facef8828b657ba8a66a43eb888693ac4ff7e94b65"
+            },
+            "reference_operation": "Exact block mean over 3 × 3 source pixels; ellipsoidal h = orthometric H + bilinear NGA EGM2008 undulation N",
+            "coverage": "Inside the source tile only. Display height tapers to zero across 0.018 degrees on the inner edge. Ellipsoid elsewhere."
+          },
+          "coastal_imagery": {
+            "assets": [
+              {
+                "path": "public/data/optional/coast/index.json",
+                "bytes": 3771,
+                "sha256": "d24f3cd12d076dcc934a68998f616b42456b37cc19f2ff0672e16e1ea4468a36"
+              },
+              {
+                "path": "public/data/optional/coast/worldcover-2021.png",
+                "bytes": 558672,
+                "sha256": "f62e85bdbcf07925ea8f1946467c119629f91e621012992407546fb16eb7b619"
+              },
+              {
+                "path": "public/data/optional/coast/imerg-20230728T0200Z.png",
+                "bytes": 3469,
+                "sha256": "71063e081d09486661eeede24b4a420f96638d72e019b76e73fc680e39f5e0a1"
+              }
+            ],
+            "worldcover_processing": "4× native center-sample nearest neighbor in both axes, exact class codes, transparent class 0",
+            "imerg_processing": "Original rates on original grid; north first; alpha=0 for the NOAA-designated missing cells"
+          }
+        }
+      }
+    }
+  ],
+  "frontend_asset_path_base": "项目根目录",
+  "frontend_assets": [
+    {
+      "path": "public/data/analytics/density-index.json",
+      "bytes": 312846,
+      "sha256": "bcce6ccadc5e3905ab05eeebc783885c925bca71d7229db59ed56d35eeec63b0"
+    },
+    {
+      "path": "public/data/analytics/natural-earth-land.json",
+      "bytes": 110697,
+      "sha256": "dfb0566acb44b21cba04aa854220c4f26ee699d6b6fd764b23358f5db7f59cc8"
+    },
+    {
+      "path": "public/data/era5/200/0.f32",
+      "bytes": 349692,
+      "sha256": "11d21f4846eb4806ac242ef4f0f939f6ab675a5d9d63a2f9a1b4c95f5ce08321"
+    },
+    {
+      "path": "public/data/era5/200/1.f32",
+      "bytes": 349692,
+      "sha256": "f3cfdd6c0f28c1eca1d12a30855826b8e7dad2986450475639ab4adc8e0b0661"
+    },
+    {
+      "path": "public/data/era5/200/10.f32",
+      "bytes": 349692,
+      "sha256": "e73820dcfadcd388a942678a3735bbb680eca9b4c8024a9de5825bb66a38cb12"
+    },
+    {
+      "path": "public/data/era5/200/11.f32",
+      "bytes": 349692,
+      "sha256": "73ea8b6db6a69ca08190b3a09ccc5c30e85afda5b2024239aa314c51d6b8c42a"
+    },
+    {
+      "path": "public/data/era5/200/12.f32",
+      "bytes": 349692,
+      "sha256": "4fcf2f6a6746865fc0a715cd07a5e4688295c012580a4ab88076033b6014744f"
+    },
+    {
+      "path": "public/data/era5/200/13.f32",
+      "bytes": 349692,
+      "sha256": "0517d2b6c2e78bc43ad73d486c2fd5081b24d881e98eb8dc69bfaceba6202692"
+    },
+    {
+      "path": "public/data/era5/200/14.f32",
+      "bytes": 349692,
+      "sha256": "39fdd95df9e830e3e366f02dcb43d183633b082f23ab8df3cfea58fc779aadd9"
+    },
+    {
+      "path": "public/data/era5/200/15.f32",
+      "bytes": 349692,
+      "sha256": "a036b3639807898c8ecd7f879f335a1cc11ba6b179a36b040cccc1b3c25bbedf"
+    },
+    {
+      "path": "public/data/era5/200/16.f32",
+      "bytes": 349692,
+      "sha256": "d9273cffc24c37961b76b34a9a40348e11adca66b79f2cd3da693ede0bcc8f1e"
+    },
+    {
+      "path": "public/data/era5/200/17.f32",
+      "bytes": 349692,
+      "sha256": "2463563485090b45570da480839f462b1fccc97cfa9b671c41c2a091c22e34b9"
+    },
+    {
+      "path": "public/data/era5/200/18.f32",
+      "bytes": 349692,
+      "sha256": "04a0a2cd4123e90d004e90fa79bfc4fd6a3b6cf0133afb4c0232258f3ef70978"
+    },
+    {
+      "path": "public/data/era5/200/19.f32",
+      "bytes": 349692,
+      "sha256": "428283485f5ff9ad81ee275769ac7114200b168a6035b405bd12a55e42706fc8"
+    },
+    {
+      "path": "public/data/era5/200/2.f32",
+      "bytes": 349692,
+      "sha256": "9be71b56b78214f4e72fd3221036ce88db0277a5279a3d61692c13e7c92910cb"
+    },
+    {
+      "path": "public/data/era5/200/20.f32",
+      "bytes": 349692,
+      "sha256": "7e6324da298434968c739a70bffb65c8be39ca8acaa9e47c70f7f641e2cb4a41"
+    },
+    {
+      "path": "public/data/era5/200/21.f32",
+      "bytes": 349692,
+      "sha256": "a38c2c0db806df96bedbfc130130c8e33bc2ff73f37e589c393525a1211f5249"
+    },
+    {
+      "path": "public/data/era5/200/22.f32",
+      "bytes": 349692,
+      "sha256": "2773599289af5b61342187ac85c4be78a9ddb4e6f601be1799873e0c4a661c46"
+    },
+    {
+      "path": "public/data/era5/200/23.f32",
+      "bytes": 349692,
+      "sha256": "d82c6c9440a9a5861e24e78db6d9c85af8664baaf70c525de8c3ece73e83465e"
+    },
+    {
+      "path": "public/data/era5/200/24.f32",
+      "bytes": 349692,
+      "sha256": "4e28f5166838169442d479c7d47c406be27af564711970d11795a95d3741d915"
+    },
+    {
+      "path": "public/data/era5/200/25.f32",
+      "bytes": 349692,
+      "sha256": "958af51c0ebc4deb332dae09b394fb35298f054d4993914ab35d139c673972ab"
+    },
+    {
+      "path": "public/data/era5/200/26.f32",
+      "bytes": 349692,
+      "sha256": "0acd044ddb34680f50cafcf8d0fd27ca280e6da167a0b52b108bd11e388d73f4"
+    },
+    {
+      "path": "public/data/era5/200/27.f32",
+      "bytes": 349692,
+      "sha256": "f30a5deaa9f42baa25f8d38380e0b8e3297d9647dc61e593b927290fa57ce23d"
+    },
+    {
+      "path": "public/data/era5/200/28.f32",
+      "bytes": 349692,
+      "sha256": "50baa6990cd9eb8503d98643d9551d479e6bf3f242c548574fa0b59aaf690566"
+    },
+    {
+      "path": "public/data/era5/200/29.f32",
+      "bytes": 349692,
+      "sha256": "cb47b0244c7097a3d44c68ebebc92a11f6574eb989d6b65c436483280b6f6101"
+    },
+    {
+      "path": "public/data/era5/200/3.f32",
+      "bytes": 349692,
+      "sha256": "498c8a18180c0ac0480e18cbc237d779edba5012487a9f8e7daeca98c5c2183e"
+    },
+    {
+      "path": "public/data/era5/200/30.f32",
+      "bytes": 349692,
+      "sha256": "988f1eeb70c053c9d891ca0c08670d70e0e69ab34d799dd81305ca8dba900452"
+    },
+    {
+      "path": "public/data/era5/200/31.f32",
+      "bytes": 349692,
+      "sha256": "993ff8c1ef7d5dd4754168a61069d976f81093f1f2f8a1c24fc06f8b473e2e90"
+    },
+    {
+      "path": "public/data/era5/200/32.f32",
+      "bytes": 349692,
+      "sha256": "14f7575fa9a5db07476e4399e6d02de8d934a83d9a737d1d1d88a0c26728da29"
+    },
+    {
+      "path": "public/data/era5/200/33.f32",
+      "bytes": 349692,
+      "sha256": "7a5dedaba357df43b73a77f620ee6a55a5be0aeff18ccbe30db8c7c9c1d6554d"
+    },
+    {
+      "path": "public/data/era5/200/34.f32",
+      "bytes": 349692,
+      "sha256": "3f358bb2abf782476e68bbc70866e0fd066cc5bd0556fb93519c39378f835dab"
+    },
+    {
+      "path": "public/data/era5/200/35.f32",
+      "bytes": 349692,
+      "sha256": "ca061bcff6da50db62778936a1979d1c3d62223015f7840f49e093b9fd8cc997"
+    },
+    {
+      "path": "public/data/era5/200/36.f32",
+      "bytes": 349692,
+      "sha256": "05ed382097752a835610a7f3415f33f2daca87e57f7f54f04a12c35d2cbcda3f"
+    },
+    {
+      "path": "public/data/era5/200/37.f32",
+      "bytes": 349692,
+      "sha256": "2cefe385941e58bb31bc1173a51e1591ffee07dfae5273b5118c9ef2d56c71ed"
+    },
+    {
+      "path": "public/data/era5/200/38.f32",
+      "bytes": 349692,
+      "sha256": "c6b13e2ae1501df1fc34cc9a70027c3f9feb662021f9bdb5f4aa3635e63ccfab"
+    },
+    {
+      "path": "public/data/era5/200/39.f32",
+      "bytes": 349692,
+      "sha256": "819b63762743de843ea28b48897dac0beddbeec4a71463dcc83fb6d2e69a1254"
+    },
+    {
+      "path": "public/data/era5/200/4.f32",
+      "bytes": 349692,
+      "sha256": "e130ffe71760ae2570194e9b316abedfbffcea6b78b5e22baa8d9ae0dc021bd5"
+    },
+    {
+      "path": "public/data/era5/200/5.f32",
+      "bytes": 349692,
+      "sha256": "3d22b1d1496604815a5afadc0f9e652536c111a1560f684a58d74162cfdf6a4b"
+    },
+    {
+      "path": "public/data/era5/200/6.f32",
+      "bytes": 349692,
+      "sha256": "562263ccb9fec828bb00397cf9f07d44006285ca6b6db835a7347a5d2eb3c5d5"
+    },
+    {
+      "path": "public/data/era5/200/7.f32",
+      "bytes": 349692,
+      "sha256": "85796b118e08f11672bf4aa18a9a893198201acea225b28dc703dc8da88db292"
+    },
+    {
+      "path": "public/data/era5/200/8.f32",
+      "bytes": 349692,
+      "sha256": "665e3cf3da783c4bb7ffa6c0567dbb397471f91dba118e1a6281e4cfccd966dd"
+    },
+    {
+      "path": "public/data/era5/200/9.f32",
+      "bytes": 349692,
+      "sha256": "dd66e67dd3fb22df1c59c5065d8699eef6332850db6c3ee652861d6290c6096b"
+    },
+    {
+      "path": "public/data/era5/500/0.f32",
+      "bytes": 349692,
+      "sha256": "8813e911c4939f7b189de22b02ed1743928c019e861dc8c374045303fc914dd0"
+    },
+    {
+      "path": "public/data/era5/500/1.f32",
+      "bytes": 349692,
+      "sha256": "215b00ebd5d956e21334f883303ec67a8ede9a8689db668681cdae4311e017dc"
+    },
+    {
+      "path": "public/data/era5/500/10.f32",
+      "bytes": 349692,
+      "sha256": "fa5255b853a2dd68a506deea610484105cb9e6890d931833257ff38292f99709"
+    },
+    {
+      "path": "public/data/era5/500/11.f32",
+      "bytes": 349692,
+      "sha256": "260d598869545b5621253c05bb3b27cc3b403678a3496f21c65321cfec1f964a"
+    },
+    {
+      "path": "public/data/era5/500/12.f32",
+      "bytes": 349692,
+      "sha256": "4589b9eba63e199e614641d8ba051ba0b99d19820572b49459ae4e5c19f29191"
+    },
+    {
+      "path": "public/data/era5/500/13.f32",
+      "bytes": 349692,
+      "sha256": "a310cca5b51b2f394cfcd80be7037ce815686e85e8102918fea23694a64e0f15"
+    },
+    {
+      "path": "public/data/era5/500/14.f32",
+      "bytes": 349692,
+      "sha256": "b5b34bbd9f0cf7fd7621fcd223831616fd03c7fe41c25b005caaf56943da0781"
+    },
+    {
+      "path": "public/data/era5/500/15.f32",
+      "bytes": 349692,
+      "sha256": "a9a6b635350cfb47cf72787aa2502e7626c575f48930ad49bb9f6dbd479cd8d1"
+    },
+    {
+      "path": "public/data/era5/500/16.f32",
+      "bytes": 349692,
+      "sha256": "faf560cd8edfdc71240c89ddd7f660dfce7662c9f9f90364ad7453ded389f3e9"
+    },
+    {
+      "path": "public/data/era5/500/17.f32",
+      "bytes": 349692,
+      "sha256": "29ab3d10a01a3dc1e594cb00b40acad03a6437c056960ba9c9c1eccefac6a8e3"
+    },
+    {
+      "path": "public/data/era5/500/18.f32",
+      "bytes": 349692,
+      "sha256": "e5fa891bbde16bd0ec4fe8478de8c978b2aade2d32751edfa609adba55c1de64"
+    },
+    {
+      "path": "public/data/era5/500/19.f32",
+      "bytes": 349692,
+      "sha256": "b70876e33da04058d50f6f813da2a995998c31eb879200be7b231ed02aae5657"
+    },
+    {
+      "path": "public/data/era5/500/2.f32",
+      "bytes": 349692,
+      "sha256": "88ddb2cefe167b603909d50c0488cc605211f8b236866287d498c547f203a8e1"
+    },
+    {
+      "path": "public/data/era5/500/20.f32",
+      "bytes": 349692,
+      "sha256": "665f89eeadf6e1ce73fdc7e141f97c5330e909869ed0fd6fdbd8d7231b4064bf"
+    },
+    {
+      "path": "public/data/era5/500/21.f32",
+      "bytes": 349692,
+      "sha256": "1c13081a918ddbed13a570bde157a543573a4d75aaf88e10ef8e34d04f4d21bf"
+    },
+    {
+      "path": "public/data/era5/500/22.f32",
+      "bytes": 349692,
+      "sha256": "bb17ab27753fd4ab4a11e87bb866b070c1e1a7a1196dae5efe5bd55d7b0bf438"
+    },
+    {
+      "path": "public/data/era5/500/23.f32",
+      "bytes": 349692,
+      "sha256": "7261bb949019425946b7e756269c744d9028ec9e89d99bc172e039ccb864a5fe"
+    },
+    {
+      "path": "public/data/era5/500/24.f32",
+      "bytes": 349692,
+      "sha256": "1c8a2eab8d2b241002cb0bc0fdfbb7722defc969f656c6405848f8848af6e3ea"
+    },
+    {
+      "path": "public/data/era5/500/25.f32",
+      "bytes": 349692,
+      "sha256": "56c7d13aabb3ab8a3a45145b4aa39d4b4974d5e6f0b156ce192cd69b915048f5"
+    },
+    {
+      "path": "public/data/era5/500/26.f32",
+      "bytes": 349692,
+      "sha256": "cc5ce38caa3490e9f21dbe201682ab8c9aea9bbcb9cf6e056f11644a4dada0ca"
+    },
+    {
+      "path": "public/data/era5/500/27.f32",
+      "bytes": 349692,
+      "sha256": "51eeea356dc02735c602fea1e8aeefa24d5a82eb4eb281810f41af68ae2112ac"
+    },
+    {
+      "path": "public/data/era5/500/28.f32",
+      "bytes": 349692,
+      "sha256": "cff8c087a5a8e03b6a3612c236421faaa7c8f5beb6baa33ed73b292a20220bcb"
+    },
+    {
+      "path": "public/data/era5/500/29.f32",
+      "bytes": 349692,
+      "sha256": "5edd91a9a5b0f0f89f26afae726eadd7b2cc6fe4a5baded14aa44dba60ffab3d"
+    },
+    {
+      "path": "public/data/era5/500/3.f32",
+      "bytes": 349692,
+      "sha256": "7c97b535d4f0dea7263b6c129acb3b844f3ebd04d706e357b7fb19cdbb0e2f58"
+    },
+    {
+      "path": "public/data/era5/500/30.f32",
+      "bytes": 349692,
+      "sha256": "425eccf4491827a755ee6e64253ac24ca50d9cfa8ad35650a81b03318ae8e009"
+    },
+    {
+      "path": "public/data/era5/500/31.f32",
+      "bytes": 349692,
+      "sha256": "fda953d94bebeea0249fa041ca17c181819b0422c741236ad495b01023ad75b1"
+    },
+    {
+      "path": "public/data/era5/500/32.f32",
+      "bytes": 349692,
+      "sha256": "d6208f9019a9cc605e75a04d241016ee8c6e943b4aa8667d78b770668b5e9450"
+    },
+    {
+      "path": "public/data/era5/500/33.f32",
+      "bytes": 349692,
+      "sha256": "4c3832130faffa31c045dcea88017b2203f06a27f8681330ee152f9c7427fa43"
+    },
+    {
+      "path": "public/data/era5/500/34.f32",
+      "bytes": 349692,
+      "sha256": "d328f3f4984c7d0fe1e419dde8f68abd5fffe6292ec12f31063448cfcc224492"
+    },
+    {
+      "path": "public/data/era5/500/35.f32",
+      "bytes": 349692,
+      "sha256": "bbcd88919f27d0a6bf07e9b25e8dd58402b932b086b7b9ac9508ed8f46f1a01c"
+    },
+    {
+      "path": "public/data/era5/500/36.f32",
+      "bytes": 349692,
+      "sha256": "1938b68b6257003be6a1b0762daedfb40790bf96563487435d333549ddbdae29"
+    },
+    {
+      "path": "public/data/era5/500/37.f32",
+      "bytes": 349692,
+      "sha256": "47268514635d1f988bc5ac9bd9453e415c6b8dc53665c6c1f1d490fff78ad847"
+    },
+    {
+      "path": "public/data/era5/500/38.f32",
+      "bytes": 349692,
+      "sha256": "3f7d07998aac9517ff99d8bc864bf6a5ece2401da4be440a2c7b4eab73758758"
+    },
+    {
+      "path": "public/data/era5/500/39.f32",
+      "bytes": 349692,
+      "sha256": "6db0bbeaddeefd571be87e3b8a247a3e2534f951fa9c12b14897b773aacad40d"
+    },
+    {
+      "path": "public/data/era5/500/4.f32",
+      "bytes": 349692,
+      "sha256": "238b0fba14adfe432a7198ee7855df8caf01f06cb4c1eeda7637e84c0b8cdd81"
+    },
+    {
+      "path": "public/data/era5/500/5.f32",
+      "bytes": 349692,
+      "sha256": "66713476080a52b2ce01b65df8518a057c401e0ed0078d13cfd34e27148ff270"
+    },
+    {
+      "path": "public/data/era5/500/6.f32",
+      "bytes": 349692,
+      "sha256": "fa4eec29504adb37e4126019d582b8c4af1f2a12ad21d24d191f0337d4fd37d4"
+    },
+    {
+      "path": "public/data/era5/500/7.f32",
+      "bytes": 349692,
+      "sha256": "0d6311aa23ec1015668f40c1dffe9610c10346064d40b1b9052c35cd66682f6d"
+    },
+    {
+      "path": "public/data/era5/500/8.f32",
+      "bytes": 349692,
+      "sha256": "dc70bda7c8ea81a708f83d3e05bf217a47ceb59eba853d28fbd4d925c35dbbb4"
+    },
+    {
+      "path": "public/data/era5/500/9.f32",
+      "bytes": 349692,
+      "sha256": "c18cedf5221c27f3060799cb87d356a11eb0ac653a432097c05cd280244776f4"
+    },
+    {
+      "path": "public/data/era5/850/0.f32",
+      "bytes": 349692,
+      "sha256": "f7a853b36b07f148682b1a0c365a6d544d1b1b696250c032b18858f3397dfe86"
+    },
+    {
+      "path": "public/data/era5/850/1.f32",
+      "bytes": 349692,
+      "sha256": "dcadbb82b6cd93818fd979e3c9479ac9c376a4512ec6a1b6d81c7ca9014bc020"
+    },
+    {
+      "path": "public/data/era5/850/10.f32",
+      "bytes": 349692,
+      "sha256": "ae84df59283624008942f961b9d391d8bf283d44be01dd17f0fb6c1e327141a6"
+    },
+    {
+      "path": "public/data/era5/850/11.f32",
+      "bytes": 349692,
+      "sha256": "b81562abb183ca74758a9174959f4c31846c6bd9fea02f3df7a6af99e3e7fb70"
+    },
+    {
+      "path": "public/data/era5/850/12.f32",
+      "bytes": 349692,
+      "sha256": "2302da7874d6b5227b7664dbb5a952e6ac019d735dae2ccba185094b914519f1"
+    },
+    {
+      "path": "public/data/era5/850/13.f32",
+      "bytes": 349692,
+      "sha256": "3ec41deeaa264ec44d680c84e88dece724b35b4256b6d980938c6e27c1ced136"
+    },
+    {
+      "path": "public/data/era5/850/14.f32",
+      "bytes": 349692,
+      "sha256": "0ab95f9234d39ca7f2df48324de2135d61013e7306eb8baf6a411c877f6272c1"
+    },
+    {
+      "path": "public/data/era5/850/15.f32",
+      "bytes": 349692,
+      "sha256": "94e198cdb2b9aad3602b8119a7d6480b9261f3536d1b7ba58e2fbc8be0719041"
+    },
+    {
+      "path": "public/data/era5/850/16.f32",
+      "bytes": 349692,
+      "sha256": "ffa4a02439a91b270c65eace98482ec86ff8a9110a00b609a957a7f042c431d9"
+    },
+    {
+      "path": "public/data/era5/850/17.f32",
+      "bytes": 349692,
+      "sha256": "51471bf2d1e0c9bbce9d310a5065f7e5c0f075e466762c2e09c1420e0b094707"
+    },
+    {
+      "path": "public/data/era5/850/18.f32",
+      "bytes": 349692,
+      "sha256": "ae0e90533183f8e8ee26620b21dd5b01f36ef81b9ea0c4cf34200441200cedd8"
+    },
+    {
+      "path": "public/data/era5/850/19.f32",
+      "bytes": 349692,
+      "sha256": "96a63f1118e92d4a96b1b5244128ea7ae36d7e06defed2aa9f2e6363eec1f2ef"
+    },
+    {
+      "path": "public/data/era5/850/2.f32",
+      "bytes": 349692,
+      "sha256": "2bf5156f146d87a5e06cf9b1bf2dd90af3bc439c8e1ca060c93a8acdb1657177"
+    },
+    {
+      "path": "public/data/era5/850/20.f32",
+      "bytes": 349692,
+      "sha256": "b9bc9cce71ea66a320a2f03f5dee223bf08e6576aa0c7f418ac816339bad8d00"
+    },
+    {
+      "path": "public/data/era5/850/21.f32",
+      "bytes": 349692,
+      "sha256": "4c02397811c1ddb634a9038f9f10d838950a3f8913d2072d123ae32b2a161873"
+    },
+    {
+      "path": "public/data/era5/850/22.f32",
+      "bytes": 349692,
+      "sha256": "ed28e872c7e30ffc0f2fb19e66150c1e0d514fdbdc1f2ed9665547c4382d0595"
+    },
+    {
+      "path": "public/data/era5/850/23.f32",
+      "bytes": 349692,
+      "sha256": "474258b1a927a08f30a5238b3ca22cc630bf998f074335f4a2d89def6e4270d4"
+    },
+    {
+      "path": "public/data/era5/850/24.f32",
+      "bytes": 349692,
+      "sha256": "a9786d9fc59eec8a6c8d84baa2f8b464f3350a18df3b885ed3bacc39fef4a431"
+    },
+    {
+      "path": "public/data/era5/850/25.f32",
+      "bytes": 349692,
+      "sha256": "79e8a16b6c5f6aea0f121ae6fb930b5c20cacf6a48dfd3838e5de78d9a6549e1"
+    },
+    {
+      "path": "public/data/era5/850/26.f32",
+      "bytes": 349692,
+      "sha256": "e02540071f7c514a35417d271e1ef2c7fbb565f6c1322d78208ee5563df2cd0e"
+    },
+    {
+      "path": "public/data/era5/850/27.f32",
+      "bytes": 349692,
+      "sha256": "1e39539ef8e9cde5e1ecdcb48df2e2465f33a42123f253d693be0f2ca156d036"
+    },
+    {
+      "path": "public/data/era5/850/28.f32",
+      "bytes": 349692,
+      "sha256": "83a5b72cb3a0f25d0e006c342c084bd49e9dc9aedba40722c8c999b69948169f"
+    },
+    {
+      "path": "public/data/era5/850/29.f32",
+      "bytes": 349692,
+      "sha256": "47a1666a18f3c222215d22f266eb40d132250517291cefb17dd39afeefcb1b44"
+    },
+    {
+      "path": "public/data/era5/850/3.f32",
+      "bytes": 349692,
+      "sha256": "f15e50bd5cd91b2f09684592fa3bbaaf35db7a45abf47de517734d05ecbcc98e"
+    },
+    {
+      "path": "public/data/era5/850/30.f32",
+      "bytes": 349692,
+      "sha256": "824a78c56cdb560ce23635d7d7ac419a86b73193972cd9f58a144f97b1121794"
+    },
+    {
+      "path": "public/data/era5/850/31.f32",
+      "bytes": 349692,
+      "sha256": "e6dca410e8239cf562c494a8a497b831b4eb9f3ec0bf53fe250d1a1347bb44e5"
+    },
+    {
+      "path": "public/data/era5/850/32.f32",
+      "bytes": 349692,
+      "sha256": "117720a8e9803a0df7517ba42d8913dc2fb18ccf9e0836a9c0428c892f84a1e5"
+    },
+    {
+      "path": "public/data/era5/850/33.f32",
+      "bytes": 349692,
+      "sha256": "00b0b612951fa797ecd6b74f338a2e081446905fb0eb24822cd5e52e74f6015e"
+    },
+    {
+      "path": "public/data/era5/850/34.f32",
+      "bytes": 349692,
+      "sha256": "de6a9c6cf843c85cbb1813810bdd59e8cc1102b47d9927c524f3f9f0bc585eb2"
+    },
+    {
+      "path": "public/data/era5/850/35.f32",
+      "bytes": 349692,
+      "sha256": "917582816a29036851703fcc8ce33a4dc8e58402033f8be8f2765a8c7d6bda59"
+    },
+    {
+      "path": "public/data/era5/850/36.f32",
+      "bytes": 349692,
+      "sha256": "130d7059d0c5da513398fa0b8276f9800ce5accf74505639d2cbf9e195975349"
+    },
+    {
+      "path": "public/data/era5/850/37.f32",
+      "bytes": 349692,
+      "sha256": "7799f826fd1a73684233e2b72a4adf195e3f04e249217977f86907e25fec63e9"
+    },
+    {
+      "path": "public/data/era5/850/38.f32",
+      "bytes": 349692,
+      "sha256": "7f0c23c65efb5060429abcd3507dd71e797f6ab5f43f02e6d589a754781e9b61"
+    },
+    {
+      "path": "public/data/era5/850/39.f32",
+      "bytes": 349692,
+      "sha256": "9e8709d16578d8952ae0412584a10607ebf12cfe2307a499d9b7a0dc5e60bd84"
+    },
+    {
+      "path": "public/data/era5/850/4.f32",
+      "bytes": 349692,
+      "sha256": "642c7f7ef51d971ca42a76c244337f4cd45ada982cdec1552d411af9b7b57b16"
+    },
+    {
+      "path": "public/data/era5/850/5.f32",
+      "bytes": 349692,
+      "sha256": "dcfa980802b8fd5c0a04387c595ec524fbb3ec96a081a9f64086695f146e9423"
+    },
+    {
+      "path": "public/data/era5/850/6.f32",
+      "bytes": 349692,
+      "sha256": "90da6e599f0837b3125b02bf16b133c927d20ae9050fa4cf9e72b5a06ae5f4dc"
+    },
+    {
+      "path": "public/data/era5/850/7.f32",
+      "bytes": 349692,
+      "sha256": "90ba234d8094c15eae0ddd0960b1ac0ae49b008a2a6be471bc90908af73d7467"
+    },
+    {
+      "path": "public/data/era5/850/8.f32",
+      "bytes": 349692,
+      "sha256": "e8aabcf2b3f1f454c1d44ee796e290f29eabf7f15daa3a335b4f2548ee5641f7"
+    },
+    {
+      "path": "public/data/era5/850/9.f32",
+      "bytes": 349692,
+      "sha256": "c5f96b62e8bb9768eceaba98855b043ea241a7be3cd68adb1143c448db7b16a8"
+    },
+    {
+      "path": "public/data/era5/global/0.f32",
+      "bytes": 2079360,
+      "sha256": "e045362ea550e0d0df490c1fe2222e0c8df154d48616d9e2a5679a2ac7136252"
+    },
+    {
+      "path": "public/data/era5/global/1.f32",
+      "bytes": 2079360,
+      "sha256": "327ae81a78e1ff3ca9146b115285ff03afde8479686003e780d74388a9919087"
+    },
+    {
+      "path": "public/data/era5/global/2.f32",
+      "bytes": 2079360,
+      "sha256": "0329e52394f6e833eba15eab75ed6d7e59996ce90d55acb23a40a6e9996c41a1"
+    },
+    {
+      "path": "public/data/era5/global/3.f32",
+      "bytes": 2079360,
+      "sha256": "247a8cef22a96421d42a2c4edde00854e18b8a6308f0e81e2f88462fe43f3ef2"
+    },
+    {
+      "path": "public/data/era5/index.json",
+      "bytes": 15155,
+      "sha256": "efb6185808b71d317c108b94ffd20d960ae17b8a73f64745e00aea4635733d4c"
+    },
+    {
+      "path": "public/data/era5/regional/0.f32",
+      "bytes": 815948,
+      "sha256": "3e74bda85b9377d6e432b326e961521c4ca96b23a69cf6bd187d5d90021251e5"
+    },
+    {
+      "path": "public/data/era5/regional/1.f32",
+      "bytes": 815948,
+      "sha256": "258ee1780874cdf379881690df8103dae6edb1dc0e63e3f4e88f45fb7f6d9f0c"
+    },
+    {
+      "path": "public/data/era5/regional/10.f32",
+      "bytes": 815948,
+      "sha256": "57f8c141868cc259041223711496d5a7371b856c4f8fd07c64196f189950b3cd"
+    },
+    {
+      "path": "public/data/era5/regional/100.f32",
+      "bytes": 815948,
+      "sha256": "e106af6ea789bf9229485404ee99aa833a85d0723945094b046900781e6fd5f2"
+    },
+    {
+      "path": "public/data/era5/regional/101.f32",
+      "bytes": 815948,
+      "sha256": "449cad87659336cf4ebae085ac3d1640573a576fd4cbd866faf36a7bbc7e7092"
+    },
+    {
+      "path": "public/data/era5/regional/102.f32",
+      "bytes": 815948,
+      "sha256": "af0b0467955de00ff3e4696ecd0414cd8bef6d5b8ac9cd3d3cf6fab802ed07b0"
+    },
+    {
+      "path": "public/data/era5/regional/103.f32",
+      "bytes": 815948,
+      "sha256": "0037d849ba088df8ef57ff1a76d6f99dde8be1e142aaa26f78c5599bd38aa580"
+    },
+    {
+      "path": "public/data/era5/regional/104.f32",
+      "bytes": 815948,
+      "sha256": "a3b7f77acdcee515b064ea2b85d533696ad50de157b60c7b3e2d07c440be904f"
+    },
+    {
+      "path": "public/data/era5/regional/105.f32",
+      "bytes": 815948,
+      "sha256": "0ff93b432e260dc52843b5664603c9eb8bc72256d0e09244a10a44d637f76900"
+    },
+    {
+      "path": "public/data/era5/regional/106.f32",
+      "bytes": 815948,
+      "sha256": "2ff4534ec2b34ca74a797e76e69473d2f9a9deae6516c4354e0f214ed45e2648"
+    },
+    {
+      "path": "public/data/era5/regional/107.f32",
+      "bytes": 815948,
+      "sha256": "1d7ad6c02137575d5b4743ce3d88cc5f0217374d254d7bab2d14c84ed72473ac"
+    },
+    {
+      "path": "public/data/era5/regional/108.f32",
+      "bytes": 815948,
+      "sha256": "54339272beada96cfa63e585ef44966bbef8b818f6538dae32317803c01bd64e"
+    },
+    {
+      "path": "public/data/era5/regional/109.f32",
+      "bytes": 815948,
+      "sha256": "eef01fe31147d77bdf8c1707da0f18e10edd45e4bea951790f910ff6b80dc5fd"
+    },
+    {
+      "path": "public/data/era5/regional/11.f32",
+      "bytes": 815948,
+      "sha256": "4df898ac8be3d69a04cd778c3c7c9297838a65ec36c01bc4675ef023164e85fd"
+    },
+    {
+      "path": "public/data/era5/regional/110.f32",
+      "bytes": 815948,
+      "sha256": "75a5c7ebd8a8f49ad2ad5839bba4e7d6bcbd0dcac5c0307c1edd809db8e0d395"
+    },
+    {
+      "path": "public/data/era5/regional/111.f32",
+      "bytes": 815948,
+      "sha256": "7bbc142b3f1aad0957b016a3e114c1ea4abf30345108e2ffb8bf14dc23bae6b0"
+    },
+    {
+      "path": "public/data/era5/regional/112.f32",
+      "bytes": 815948,
+      "sha256": "c17dc9072244d1b31e843b483e9734663fcb264262c9eb44a192342429f33a27"
+    },
+    {
+      "path": "public/data/era5/regional/113.f32",
+      "bytes": 815948,
+      "sha256": "16d96f066c106896d02bcfb78aacdd5d96e39c929a83f7aadc3b7b5d6eac3adb"
+    },
+    {
+      "path": "public/data/era5/regional/114.f32",
+      "bytes": 815948,
+      "sha256": "0ff23f4a0f957943050390852d097f0bfe243b76e9fc8a7fab54e7716442a41c"
+    },
+    {
+      "path": "public/data/era5/regional/115.f32",
+      "bytes": 815948,
+      "sha256": "e8997517b85667f6285913472b724c15f64ce9296b7da52fa1926a652dda3329"
+    },
+    {
+      "path": "public/data/era5/regional/116.f32",
+      "bytes": 815948,
+      "sha256": "daacc1d4b898481fdfadf2e982fb7e4e871e142b459ecc2b8eb757ccd48c3b10"
+    },
+    {
+      "path": "public/data/era5/regional/117.f32",
+      "bytes": 815948,
+      "sha256": "c41756ae1861e0818580ea7bd495c5f9a9e95c3b4349caf43a66a4df8e0f707a"
+    },
+    {
+      "path": "public/data/era5/regional/118.f32",
+      "bytes": 815948,
+      "sha256": "d48744692d80926fceefe58802f0f7196b46e7121799340543a38f0ae9d6aa05"
+    },
+    {
+      "path": "public/data/era5/regional/119.f32",
+      "bytes": 815948,
+      "sha256": "dd1691958bf1854ba5cf4fd9a7fbc2355ea6285932f920dc8f0fe5242be17687"
+    },
+    {
+      "path": "public/data/era5/regional/12.f32",
+      "bytes": 815948,
+      "sha256": "7d235f048ec0d6379ed1e88682697161931f494c746e9e1240a4b1462e42ee6f"
+    },
+    {
+      "path": "public/data/era5/regional/120.f32",
+      "bytes": 815948,
+      "sha256": "f94c4989b8eb519b88d37564071de234efc268b02797e93e07ecb3c976a26a16"
+    },
+    {
+      "path": "public/data/era5/regional/121.f32",
+      "bytes": 815948,
+      "sha256": "7974ef6a4792fd3a720f3b74cc36d33b32e23bb3412b1e25d79496f37cdc3652"
+    },
+    {
+      "path": "public/data/era5/regional/122.f32",
+      "bytes": 815948,
+      "sha256": "7d36140ef84d34cda7b57671387561bc6e7e85117c477c81a89d12f00209e764"
+    },
+    {
+      "path": "public/data/era5/regional/123.f32",
+      "bytes": 815948,
+      "sha256": "96bdc4d6b55481f64ccd679d211cbc9a0f9e255502ee81f1b5701b1774a2cf6b"
+    },
+    {
+      "path": "public/data/era5/regional/124.f32",
+      "bytes": 815948,
+      "sha256": "e626dad4db0d9259772b7ba869bc03563a50045df5d4ca92af74aeae4044c7ee"
+    },
+    {
+      "path": "public/data/era5/regional/125.f32",
+      "bytes": 815948,
+      "sha256": "e79677293ed0bdb17e6b1569294cc175def3bf918348c81300b5b71b2314569e"
+    },
+    {
+      "path": "public/data/era5/regional/126.f32",
+      "bytes": 815948,
+      "sha256": "83f8257ba318ab95eaa31e2a31ad0675ca918e92e4f8c0bf27c1c1ac3b3140c6"
+    },
+    {
+      "path": "public/data/era5/regional/127.f32",
+      "bytes": 815948,
+      "sha256": "5a7b46481f0a1a76728d1a9984475fc8422fa8a13c2c619b5f7a872f3822f84f"
+    },
+    {
+      "path": "public/data/era5/regional/128.f32",
+      "bytes": 815948,
+      "sha256": "2dabed79a4f7767c5b6d3ac18165496fbbba41a3d49351e2359f347062dd1b50"
+    },
+    {
+      "path": "public/data/era5/regional/129.f32",
+      "bytes": 815948,
+      "sha256": "feefa17d1dfac9e1e78a794b160cf062cdc40297b974fa2567ef0aa096923055"
+    },
+    {
+      "path": "public/data/era5/regional/13.f32",
+      "bytes": 815948,
+      "sha256": "559df067c9e98ee7b2768edabe88604addaba8c0e28bc7e4bd443413461ea523"
+    },
+    {
+      "path": "public/data/era5/regional/130.f32",
+      "bytes": 815948,
+      "sha256": "f3e1150bceff7ca53fb14be2226f09031559e48eabc721f821bc426d47b0b167"
+    },
+    {
+      "path": "public/data/era5/regional/131.f32",
+      "bytes": 815948,
+      "sha256": "7dcad97bebb7e17dbc156bee289d80a06f1c979d4cfa4d9417e38848e89f3ade"
+    },
+    {
+      "path": "public/data/era5/regional/132.f32",
+      "bytes": 815948,
+      "sha256": "7f643914e1459e81845c8c90f828c93738cdfd3ff006bca9a972e6e620bc6e88"
+    },
+    {
+      "path": "public/data/era5/regional/133.f32",
+      "bytes": 815948,
+      "sha256": "4891d50f7d2f7441bbf31ee878648d8ef218bf545918bbbd29d9b071c0eb9b23"
+    },
+    {
+      "path": "public/data/era5/regional/134.f32",
+      "bytes": 815948,
+      "sha256": "0602b4deb7c1c0d3cf180e3b550900a13e81586ea00535a8514ca4768f103e4e"
+    },
+    {
+      "path": "public/data/era5/regional/135.f32",
+      "bytes": 815948,
+      "sha256": "1167cbaa0a179063edc088c5ddfc69319559b2146e5816c8673cb16f53650052"
+    },
+    {
+      "path": "public/data/era5/regional/136.f32",
+      "bytes": 815948,
+      "sha256": "929723f585e3dc1d7b93247956ab54cfe3232f6c8c012f08a1635dc4c77604d8"
+    },
+    {
+      "path": "public/data/era5/regional/137.f32",
+      "bytes": 815948,
+      "sha256": "a6ba36c39f228047ed03e65eeae3da3975b4f5ef4415c12ef5921aeff4970320"
+    },
+    {
+      "path": "public/data/era5/regional/138.f32",
+      "bytes": 815948,
+      "sha256": "883b99d99982db246c459763bc99adde1ff0bf1e33e4d3480048a3b094901fbc"
+    },
+    {
+      "path": "public/data/era5/regional/139.f32",
+      "bytes": 815948,
+      "sha256": "30e244ef424940014e15a0f0cf9dfdf0c5959e274296a573e3089bbf6a2029c7"
+    },
+    {
+      "path": "public/data/era5/regional/14.f32",
+      "bytes": 815948,
+      "sha256": "e29c2bfb6f3eb79cad378a778475dea25267095c9bcb509f4562b6cf377eb92e"
+    },
+    {
+      "path": "public/data/era5/regional/140.f32",
+      "bytes": 815948,
+      "sha256": "63531286924a2e0b2f00a113e2c9a74089d0f290dee8b5a72c8f0d6ce8886936"
+    },
+    {
+      "path": "public/data/era5/regional/141.f32",
+      "bytes": 815948,
+      "sha256": "acf764772c389a1aab5f8ed99b1b3522aef701cc3222c0c1d469d0eaede20a36"
+    },
+    {
+      "path": "public/data/era5/regional/142.f32",
+      "bytes": 815948,
+      "sha256": "0592b1ac895a69a70c530d408cc333f25b26c3fb7d84e8e2dc95de7ddb878161"
+    },
+    {
+      "path": "public/data/era5/regional/143.f32",
+      "bytes": 815948,
+      "sha256": "e4ea981ffb2dd0327ac7f35c7cbe0b3a78f47f7bb45c5a2e30ba3d8197c0ecec"
+    },
+    {
+      "path": "public/data/era5/regional/144.f32",
+      "bytes": 815948,
+      "sha256": "218fedc09e87335fb25e62c879b40caca417a6c8a05b0b0ef9afaf15c41b7943"
+    },
+    {
+      "path": "public/data/era5/regional/145.f32",
+      "bytes": 815948,
+      "sha256": "0ba9821bc2ff14163f42ac6e8ce8db283b3da249fa6e887968efd529b32a4944"
+    },
+    {
+      "path": "public/data/era5/regional/146.f32",
+      "bytes": 815948,
+      "sha256": "9588fa078e21bae8b1a435309edf385a01b85b6ee1b1556aec8b63aa70ab26d9"
+    },
+    {
+      "path": "public/data/era5/regional/147.f32",
+      "bytes": 815948,
+      "sha256": "1a8c810fcc9511321e4034f1c6772cd5d7c4cb30e46a182c638319351fb2567c"
+    },
+    {
+      "path": "public/data/era5/regional/148.f32",
+      "bytes": 815948,
+      "sha256": "2a9838849848b0925fb22b19ba1c0b965bd096475c95f5e96fd293601b9f3ec4"
+    },
+    {
+      "path": "public/data/era5/regional/149.f32",
+      "bytes": 815948,
+      "sha256": "4eb67958bc0c17cca4a293fa503097a3f1bb19c8f13d42d419ab651ea7912eff"
+    },
+    {
+      "path": "public/data/era5/regional/15.f32",
+      "bytes": 815948,
+      "sha256": "abb8e1953426fd26f1eb5d5fef467c24741c89432d70920792b737b32dc07ab5"
+    },
+    {
+      "path": "public/data/era5/regional/150.f32",
+      "bytes": 815948,
+      "sha256": "b64b4469be03dd76171f0b0a7a8b16802c707f1eaad4f87acaf7ffa2d3238fdd"
+    },
+    {
+      "path": "public/data/era5/regional/151.f32",
+      "bytes": 815948,
+      "sha256": "271cc500570b69e3610d1d046e1c6c75d1eb5a7d939eaae7d980719153f5cf83"
+    },
+    {
+      "path": "public/data/era5/regional/152.f32",
+      "bytes": 815948,
+      "sha256": "557794e4cb9df015193dc4cef610fcc095747bb3348fba5d89fc0b84ec37d1e2"
+    },
+    {
+      "path": "public/data/era5/regional/153.f32",
+      "bytes": 815948,
+      "sha256": "44d690cc0f2b0b7b68c4f1c23e4251b3c78e2ff6041da5f762fc8f17ee10ea25"
+    },
+    {
+      "path": "public/data/era5/regional/154.f32",
+      "bytes": 815948,
+      "sha256": "e7490b55c751b2d28c76def15404fbdcc86a62b0bf468ed16694b4df00ba5cfb"
+    },
+    {
+      "path": "public/data/era5/regional/155.f32",
+      "bytes": 815948,
+      "sha256": "836fe27bf2b9d2ff2bb7da42cf889324c2b8b6b7b1d9c2b1e5c02a52ea7b96b1"
+    },
+    {
+      "path": "public/data/era5/regional/156.f32",
+      "bytes": 815948,
+      "sha256": "ed0f2c29dad71f437f93eb95bc39330e8d62f7477a84189fca016b68018a8776"
+    },
+    {
+      "path": "public/data/era5/regional/157.f32",
+      "bytes": 815948,
+      "sha256": "de4a2359e70ad563cb10fb82cfa9659e612fdddadf4a0b56f9c3c26a45f6c955"
+    },
+    {
+      "path": "public/data/era5/regional/158.f32",
+      "bytes": 815948,
+      "sha256": "23f3c32f0f6cd47860075a812c28ef27c005465e124a58a7c54fdc60536f6763"
+    },
+    {
+      "path": "public/data/era5/regional/159.f32",
+      "bytes": 815948,
+      "sha256": "feb7612c3720387a8afa9da757cb9ae87ba59c3539d0b2bf50653f83804895c5"
+    },
+    {
+      "path": "public/data/era5/regional/16.f32",
+      "bytes": 815948,
+      "sha256": "856a03946a922af9064269866fc3885e7982423c145fe717e1cf542fe6528981"
+    },
+    {
+      "path": "public/data/era5/regional/160.f32",
+      "bytes": 815948,
+      "sha256": "1cd3e43e0ba1790b9f8fe37900d1651da23757c73f7f03fe16eaefc8b79be917"
+    },
+    {
+      "path": "public/data/era5/regional/161.f32",
+      "bytes": 815948,
+      "sha256": "b020cc4ecb9204d8a79b5d447f20780ce600457fb2c328c44f0030de339032b5"
+    },
+    {
+      "path": "public/data/era5/regional/162.f32",
+      "bytes": 815948,
+      "sha256": "257a0055172b4102810c45c88fcfe3557843a7a879f25002e3ff7ec94ec37996"
+    },
+    {
+      "path": "public/data/era5/regional/163.f32",
+      "bytes": 815948,
+      "sha256": "e557d67e14af1c3899b6b62d9076d4e735b1f1661460d76c7d98aeb8da6b6715"
+    },
+    {
+      "path": "public/data/era5/regional/164.f32",
+      "bytes": 815948,
+      "sha256": "8f97f1422573fc3977175bb20b479b5e76e38949730fede95c93d7a8ed11f8ab"
+    },
+    {
+      "path": "public/data/era5/regional/165.f32",
+      "bytes": 815948,
+      "sha256": "9d71f8f3c4fedf2af134ae781eaa43d4e551ef6d22073bde45bcdd7ee0515e42"
+    },
+    {
+      "path": "public/data/era5/regional/166.f32",
+      "bytes": 815948,
+      "sha256": "660523f3d43650e11092277d71baf390278ad5d6cea90b4a3b0b2104a0c42e2e"
+    },
+    {
+      "path": "public/data/era5/regional/167.f32",
+      "bytes": 815948,
+      "sha256": "241f19234d303eb0607418fbcf7f373ca6f6982b22c047561f3f6a6c77d785ff"
+    },
+    {
+      "path": "public/data/era5/regional/168.f32",
+      "bytes": 815948,
+      "sha256": "baef508b008147c4a85bff3707e3094624889f56dd46d452bd4ee47d463708c6"
+    },
+    {
+      "path": "public/data/era5/regional/169.f32",
+      "bytes": 815948,
+      "sha256": "53ba9224803cd530ffbfa4bb9c03365306b309ec8397cd190ec5f2aa48e38a14"
+    },
+    {
+      "path": "public/data/era5/regional/17.f32",
+      "bytes": 815948,
+      "sha256": "56b64688922c200d989552f3995e385eb116926987738cc1d338284e641e925a"
+    },
+    {
+      "path": "public/data/era5/regional/170.f32",
+      "bytes": 815948,
+      "sha256": "e7222bd7d0e98b3a565d38075ac7f6c3c1fafa890a9a46b0c91f874be477d46d"
+    },
+    {
+      "path": "public/data/era5/regional/171.f32",
+      "bytes": 815948,
+      "sha256": "9e09ae341c16f9c26f9ea5e9094c4aca9c0c80b67ea0e56f2219b900c7b0a605"
+    },
+    {
+      "path": "public/data/era5/regional/172.f32",
+      "bytes": 815948,
+      "sha256": "d8bf8f3cd7e5a6d875ac608bd7be2f09007acaac1fd18b636377ad8faa6b46c2"
+    },
+    {
+      "path": "public/data/era5/regional/173.f32",
+      "bytes": 815948,
+      "sha256": "24a1deae51dab8650d13c14bd3f1de4552a4d6eefbd7221f986375b0ddacac32"
+    },
+    {
+      "path": "public/data/era5/regional/174.f32",
+      "bytes": 815948,
+      "sha256": "38132a82013224b7e7072beaa08bfcd3116adb2121b42dc930153032815c0ea4"
+    },
+    {
+      "path": "public/data/era5/regional/175.f32",
+      "bytes": 815948,
+      "sha256": "94b026cac5e6efad3c4ea4765122e2d257582507415c6d677ee027f43ca87650"
+    },
+    {
+      "path": "public/data/era5/regional/176.f32",
+      "bytes": 815948,
+      "sha256": "31d36a1353e867c0553d61bbc71b58f32345d6e260ad0157b728a43e286e19e0"
+    },
+    {
+      "path": "public/data/era5/regional/177.f32",
+      "bytes": 815948,
+      "sha256": "7e6b43f1eed8c8577427ea11b9e0b8889b82977cb27a44196d2faa267fd71b0e"
+    },
+    {
+      "path": "public/data/era5/regional/178.f32",
+      "bytes": 815948,
+      "sha256": "dfaf333a6c29f28abe54c4ec94977d849cfae29dfe36d43e8a0c89c375bf8672"
+    },
+    {
+      "path": "public/data/era5/regional/179.f32",
+      "bytes": 815948,
+      "sha256": "16e3f969690f95b3cdf8196d52299ffc2966090234d87b34ccf8836507bbe02f"
+    },
+    {
+      "path": "public/data/era5/regional/18.f32",
+      "bytes": 815948,
+      "sha256": "a9b504835346ac7733be19ddf3eb00d7785fe90baf9059e95f0aac8a2a9c345e"
+    },
+    {
+      "path": "public/data/era5/regional/180.f32",
+      "bytes": 815948,
+      "sha256": "b491af86bba184a2ef7a7e36fa64e4f6a3efc983160fabc63b123bbe41b560de"
+    },
+    {
+      "path": "public/data/era5/regional/181.f32",
+      "bytes": 815948,
+      "sha256": "ac8e0d1002b83332e5a6ca81cfc06266f832eda099288ca3945beb0a13c96cb8"
+    },
+    {
+      "path": "public/data/era5/regional/182.f32",
+      "bytes": 815948,
+      "sha256": "447fde5e4daf18b05b97e180a288ea7f268a73d3e07517b89668a132b2cf550c"
+    },
+    {
+      "path": "public/data/era5/regional/183.f32",
+      "bytes": 815948,
+      "sha256": "1c2c040cf2e444103835d86720708ddb521d10866e044b23991baf16b2110ccf"
+    },
+    {
+      "path": "public/data/era5/regional/184.f32",
+      "bytes": 815948,
+      "sha256": "46c25100a2481c4b724f7619e04efeab49c97ba94e03294b6c822f535766ce61"
+    },
+    {
+      "path": "public/data/era5/regional/185.f32",
+      "bytes": 815948,
+      "sha256": "b82371cfa30b32ac13548a326e9194c782c5b1685b004d7395a0c66c7aabb062"
+    },
+    {
+      "path": "public/data/era5/regional/186.f32",
+      "bytes": 815948,
+      "sha256": "22c56a8a3c8a4dae7e7d92d3a65d2f2331e3aaf2f30ccd5c7e4fe02ed9c56326"
+    },
+    {
+      "path": "public/data/era5/regional/187.f32",
+      "bytes": 815948,
+      "sha256": "620e7c14e274af9b500f25c61902e914dce6bac629cb20bebc557ff554004c04"
+    },
+    {
+      "path": "public/data/era5/regional/188.f32",
+      "bytes": 815948,
+      "sha256": "70322f862462a49bfc9458200c07df9beaa7e60d5e34c22a83628dfaa3b9f89a"
+    },
+    {
+      "path": "public/data/era5/regional/189.f32",
+      "bytes": 815948,
+      "sha256": "e2fbeec91b9c91b738ebe6939080be1fe903d9c15b113df756677eb166ccd186"
+    },
+    {
+      "path": "public/data/era5/regional/19.f32",
+      "bytes": 815948,
+      "sha256": "025d404a4a3860b7ef754d425ef2751f7c6ddfd6926189c5b976b3b98e66323a"
+    },
+    {
+      "path": "public/data/era5/regional/190.f32",
+      "bytes": 815948,
+      "sha256": "07a1e6420166cc9ea02f1d719b30005968fc7c5f0fcc0f56d1830636767c5274"
+    },
+    {
+      "path": "public/data/era5/regional/191.f32",
+      "bytes": 815948,
+      "sha256": "df205c79215001d2a8a382a94b2b784e017e725da6fc6a6462bc053e2ddb179f"
+    },
+    {
+      "path": "public/data/era5/regional/192.f32",
+      "bytes": 815948,
+      "sha256": "cccfc098783d9e9f90f6bdc70e37b6fef255c28b5e5b90c0a8539c8a86eb186f"
+    },
+    {
+      "path": "public/data/era5/regional/193.f32",
+      "bytes": 815948,
+      "sha256": "77bf7d6a23e2f9218629343e4d5dade2ef379f4a92e5e9cb369e4656c3d59004"
+    },
+    {
+      "path": "public/data/era5/regional/194.f32",
+      "bytes": 815948,
+      "sha256": "c8b151464d43c1b9a1c9f7438f603e576c7937f37d81696f398df40a2a089940"
+    },
+    {
+      "path": "public/data/era5/regional/195.f32",
+      "bytes": 815948,
+      "sha256": "8eae73e51692a982b659fa90cd7171e8f12c6ad2e990159261276d30d7c69263"
+    },
+    {
+      "path": "public/data/era5/regional/196.f32",
+      "bytes": 815948,
+      "sha256": "5d65b1083c1ac5ff725082e525e1ac167e85bb9e55c30957cc1f6cc4c4d70e62"
+    },
+    {
+      "path": "public/data/era5/regional/197.f32",
+      "bytes": 815948,
+      "sha256": "67cddcdebae3d3dc17d4b27d1c03fb52b4bc122a88fb72a5de04e039512388b5"
+    },
+    {
+      "path": "public/data/era5/regional/198.f32",
+      "bytes": 815948,
+      "sha256": "f49ac5fb5347a55986a275054ad8978dd14f345cc926b4ee3cbfb62f30a68cfc"
+    },
+    {
+      "path": "public/data/era5/regional/199.f32",
+      "bytes": 815948,
+      "sha256": "dfcd48f7772b15ed03d2a87bcbae0a49903c96f751fbda677fd24deb04b7a797"
+    },
+    {
+      "path": "public/data/era5/regional/2.f32",
+      "bytes": 815948,
+      "sha256": "b82b6f6f32cac5f05560f9fcfdb017b5691b535cebe9dceb132f3eaf82df8735"
+    },
+    {
+      "path": "public/data/era5/regional/20.f32",
+      "bytes": 815948,
+      "sha256": "8523bbe7573f44dda343bd41d97db238e344bffc150710ba74ca916287fb56cc"
+    },
+    {
+      "path": "public/data/era5/regional/200.f32",
+      "bytes": 815948,
+      "sha256": "4c638342a80cf48b69c6459ddf7b672ebb6548bd10e6159cbaf4cd81b4721f58"
+    },
+    {
+      "path": "public/data/era5/regional/201.f32",
+      "bytes": 815948,
+      "sha256": "51c18c98ef46afa3504e58088e22d1a1b9a33b784c0cb1b5aabb058135b8fa9d"
+    },
+    {
+      "path": "public/data/era5/regional/202.f32",
+      "bytes": 815948,
+      "sha256": "3cdb92db117f98c1128f26a54a20f8f3b48ba3fe4b2733d10d805c97dce10e44"
+    },
+    {
+      "path": "public/data/era5/regional/203.f32",
+      "bytes": 815948,
+      "sha256": "e5184e7b36e251a81e19c9da8c1210c3ffc4852d0b5609b35f59080dabe41ca1"
+    },
+    {
+      "path": "public/data/era5/regional/204.f32",
+      "bytes": 815948,
+      "sha256": "a19f8de40a34be9b086dbfe1d9fcd8d06260b72cdff070ff749a26202e766a65"
+    },
+    {
+      "path": "public/data/era5/regional/205.f32",
+      "bytes": 815948,
+      "sha256": "6d2603c9110cd8c454ef687d4010549c82a2271ff84c50f62a0b65d66796f96a"
+    },
+    {
+      "path": "public/data/era5/regional/206.f32",
+      "bytes": 815948,
+      "sha256": "61c12a78baed84345e3d3e4b2bf6ef64efc0ce55b76a7329bc136acf651b1ba9"
+    },
+    {
+      "path": "public/data/era5/regional/207.f32",
+      "bytes": 815948,
+      "sha256": "3219e8642064aa19bcfd60b095964757f024bda779f5a419205aca5683b163e6"
+    },
+    {
+      "path": "public/data/era5/regional/208.f32",
+      "bytes": 815948,
+      "sha256": "6bb0b605b9dd12751a7e837bd06f4de46362bc18a09b9f99182a8a1406d08f1d"
+    },
+    {
+      "path": "public/data/era5/regional/209.f32",
+      "bytes": 815948,
+      "sha256": "4c085a5d41a504a56dab15fbce89c372e337c7ca706ac49621ca60105890d0a0"
+    },
+    {
+      "path": "public/data/era5/regional/21.f32",
+      "bytes": 815948,
+      "sha256": "f17c02682fa24f4de6b41e26b05b5ed56177712c2e1f5481d9ac6690b933f780"
+    },
+    {
+      "path": "public/data/era5/regional/210.f32",
+      "bytes": 815948,
+      "sha256": "4f3aca9a73cbec66aeab4a2e459d078c79dada1158e66aa34a79420b4b2a5ab7"
+    },
+    {
+      "path": "public/data/era5/regional/211.f32",
+      "bytes": 815948,
+      "sha256": "53d13cc44057fff81875c5a1f18b786e6127ec582be2b538bbc2b215561dd240"
+    },
+    {
+      "path": "public/data/era5/regional/212.f32",
+      "bytes": 815948,
+      "sha256": "d90786735c49fa70a219c92be6ba22b0ee2515c8e329e33886af4c1f7b2a1559"
+    },
+    {
+      "path": "public/data/era5/regional/213.f32",
+      "bytes": 815948,
+      "sha256": "ba093e00fe3d8c62d497de3622842d7c91aa3150d16531db08742a5c5aa5df3e"
+    },
+    {
+      "path": "public/data/era5/regional/214.f32",
+      "bytes": 815948,
+      "sha256": "ac9953eb2e0dc5c7bc12a98f6a5ab2d6b0bc8005ca3cfeea3de3112b295e2b8d"
+    },
+    {
+      "path": "public/data/era5/regional/215.f32",
+      "bytes": 815948,
+      "sha256": "5e90a9ac3019098c812a7f649a8c2cf98046bc97c394035527c1200724b91be8"
+    },
+    {
+      "path": "public/data/era5/regional/216.f32",
+      "bytes": 815948,
+      "sha256": "2c1d0f99df71a505178a949681c5595c329a7c951a0df8926583daec48445fca"
+    },
+    {
+      "path": "public/data/era5/regional/217.f32",
+      "bytes": 815948,
+      "sha256": "abbee7b1bf08b9b6a2fe9643d573e8e5e5cb7822641ffe397e288e65ac1d84a1"
+    },
+    {
+      "path": "public/data/era5/regional/218.f32",
+      "bytes": 815948,
+      "sha256": "367b2715ed4648e0e7ce6b17d91a284313aaa9a3cab85171595acaa7e8b4de49"
+    },
+    {
+      "path": "public/data/era5/regional/219.f32",
+      "bytes": 815948,
+      "sha256": "7c2d050456d84553513c9ab770bfa38614022e48e26bf7278a91686025d96f0b"
+    },
+    {
+      "path": "public/data/era5/regional/22.f32",
+      "bytes": 815948,
+      "sha256": "114b3263ef8cb9bdcd2734a444ae7d14706895721fc86b5b913b09b8aa2cec94"
+    },
+    {
+      "path": "public/data/era5/regional/220.f32",
+      "bytes": 815948,
+      "sha256": "167d9ab25f7d3d18a304b599f715d534ec25d8651dc1ace38438ffa6c06beb99"
+    },
+    {
+      "path": "public/data/era5/regional/221.f32",
+      "bytes": 815948,
+      "sha256": "510be6f99a0d6b09f7a40e361dba2f2f4ef2ef64829c86a0937b8d12737deec8"
+    },
+    {
+      "path": "public/data/era5/regional/222.f32",
+      "bytes": 815948,
+      "sha256": "dd3c811eceba58d841a02f9e84e8f5867f90dc939b8807b5de825779dac69694"
+    },
+    {
+      "path": "public/data/era5/regional/223.f32",
+      "bytes": 815948,
+      "sha256": "b3b4673ae0915e9ddef9c27b4264e545204a8f7a07285790b948d89092853634"
+    },
+    {
+      "path": "public/data/era5/regional/224.f32",
+      "bytes": 815948,
+      "sha256": "88462321069af29af42f5f4c756c184f03cee5adff6c4513960b9e5c6d0302d8"
+    },
+    {
+      "path": "public/data/era5/regional/225.f32",
+      "bytes": 815948,
+      "sha256": "35af50f715612ce995b356e3f1de1f7096c120cb13ee80eb28f061de7741dd3b"
+    },
+    {
+      "path": "public/data/era5/regional/226.f32",
+      "bytes": 815948,
+      "sha256": "6388788f654c3e395b63cac35ed91c8e404f38da69f7b8fd6bf9b85df444f90d"
+    },
+    {
+      "path": "public/data/era5/regional/227.f32",
+      "bytes": 815948,
+      "sha256": "638a50dd8bb9bf37967b3d46baa1cc4b0a847c1deff5287d30175d28c98c6369"
+    },
+    {
+      "path": "public/data/era5/regional/228.f32",
+      "bytes": 815948,
+      "sha256": "24076ebe1597b69bcdd1910bf12c7fc181c799e6479e2585bb4dbde49013e3b9"
+    },
+    {
+      "path": "public/data/era5/regional/229.f32",
+      "bytes": 815948,
+      "sha256": "7e397b0e40058978d65973eb3698b55bf3ff06419158a229c0c99079885ce7a3"
+    },
+    {
+      "path": "public/data/era5/regional/23.f32",
+      "bytes": 815948,
+      "sha256": "3f702978e8316960997569862d09d33f0c85c6437a252ee7a1bd02765466a564"
+    },
+    {
+      "path": "public/data/era5/regional/230.f32",
+      "bytes": 815948,
+      "sha256": "510362fecb8bbf941c0fadbd0b3c7b060091fa914e135dd3719752259b46229d"
+    },
+    {
+      "path": "public/data/era5/regional/231.f32",
+      "bytes": 815948,
+      "sha256": "e890f82e035c0382df7a83c88963d4c8a671c8597094a8361b911fc510b93679"
+    },
+    {
+      "path": "public/data/era5/regional/232.f32",
+      "bytes": 815948,
+      "sha256": "9bc97d0d44119cb4bd79bb01895d19880654dd0385b6b6d83afd62cf270ca765"
+    },
+    {
+      "path": "public/data/era5/regional/233.f32",
+      "bytes": 815948,
+      "sha256": "9fec2a7c8c829e1af545499db59bfec6f93ad2617ecf1dd690da914f75bfb6e9"
+    },
+    {
+      "path": "public/data/era5/regional/234.f32",
+      "bytes": 815948,
+      "sha256": "a6ec880add3f324476d34243c5ca1a801213f580f3e519e0154a05c26b703d5c"
+    },
+    {
+      "path": "public/data/era5/regional/235.f32",
+      "bytes": 815948,
+      "sha256": "8c89b5f1dbd226b414492170f8ae65dd3a1669f8316e78ebe57f38096fec39bf"
+    },
+    {
+      "path": "public/data/era5/regional/236.f32",
+      "bytes": 815948,
+      "sha256": "43d465dd052812c0d1c1f4cb1cbe7d74352874d670a77a303fed3f1a6a257a1a"
+    },
+    {
+      "path": "public/data/era5/regional/237.f32",
+      "bytes": 815948,
+      "sha256": "6f0118ef93b0a784c9f757814f66bc2d30ddfdde3ac77ea6a8e7a8e8096a6348"
+    },
+    {
+      "path": "public/data/era5/regional/238.f32",
+      "bytes": 815948,
+      "sha256": "1e613a2599c357790e72ef8c15a13f5792f6f49cf922538e1a449b1bf69e1162"
+    },
+    {
+      "path": "public/data/era5/regional/239.f32",
+      "bytes": 815948,
+      "sha256": "db974669b29dbf9b0f55f66cd51f3f0abec835dcf30686541a6618194ee8d002"
+    },
+    {
+      "path": "public/data/era5/regional/24.f32",
+      "bytes": 815948,
+      "sha256": "a3997b9587c34675bf3a274e89c283ae619410f9aab19f2b1e6426a4ad9702cf"
+    },
+    {
+      "path": "public/data/era5/regional/240.f32",
+      "bytes": 815948,
+      "sha256": "86667cde565cd72655e89dbf3eedf735f4b187e9200945143feca3b842e5fe6c"
+    },
+    {
+      "path": "public/data/era5/regional/241.f32",
+      "bytes": 815948,
+      "sha256": "8ebbe5c9fcbb93a1b8694ae151b5efa20a21b245b480f5ef0e36162db4318ad1"
+    },
+    {
+      "path": "public/data/era5/regional/242.f32",
+      "bytes": 815948,
+      "sha256": "d84969e59f08ea73160123eb29d4a7c51c9cdc9b5d8ac5131b5b0a950d3e6d54"
+    },
+    {
+      "path": "public/data/era5/regional/243.f32",
+      "bytes": 815948,
+      "sha256": "38ba464bd4741e78cd52edc32de1ec3b70bef0ab0d2a0b8161b00f3c8911eb5e"
+    },
+    {
+      "path": "public/data/era5/regional/244.f32",
+      "bytes": 815948,
+      "sha256": "8c0856a08bc59e0054042dc7cb8499e171583f1170593239211499cab21f98aa"
+    },
+    {
+      "path": "public/data/era5/regional/245.f32",
+      "bytes": 815948,
+      "sha256": "9a5e114f7dfb0f226fb20f00af64594e297cc866d05bd57e9b01b21eb586b9c3"
+    },
+    {
+      "path": "public/data/era5/regional/246.f32",
+      "bytes": 815948,
+      "sha256": "ae77bc888d734fb7181e74c4b0e168dc834376e0a4db2dad6946408664721840"
+    },
+    {
+      "path": "public/data/era5/regional/247.f32",
+      "bytes": 815948,
+      "sha256": "288e1c6514a4b1f2e6f73f67111d1facec94c243671d7015c37862a0295fae69"
+    },
+    {
+      "path": "public/data/era5/regional/248.f32",
+      "bytes": 815948,
+      "sha256": "d5af245301805c54ab4db9e537ff16b0dcb122fb3346a968b714d032c3c19016"
+    },
+    {
+      "path": "public/data/era5/regional/249.f32",
+      "bytes": 815948,
+      "sha256": "977931cddab0b265b4c225121d56564be61d486db51682b8bf5a61f4c0b2df8e"
+    },
+    {
+      "path": "public/data/era5/regional/25.f32",
+      "bytes": 815948,
+      "sha256": "50d3e58b5d0cc96b6a5f911297470a92279f39a49588efa96a8be62c3b482aa0"
+    },
+    {
+      "path": "public/data/era5/regional/250.f32",
+      "bytes": 815948,
+      "sha256": "877514312e5508dc453f9265c6babb84263fc4cc41ea8b1b7ffdfff924dbb397"
+    },
+    {
+      "path": "public/data/era5/regional/251.f32",
+      "bytes": 815948,
+      "sha256": "dbc66b7bc47a7f44cf60e79b94b0b680684c4f9df52997b33e6ed82ed75fcf5e"
+    },
+    {
+      "path": "public/data/era5/regional/252.f32",
+      "bytes": 815948,
+      "sha256": "524a6af7a9c16032c4fd96f807d34cb3d0f46ea63595af836140d6a3923522f6"
+    },
+    {
+      "path": "public/data/era5/regional/253.f32",
+      "bytes": 815948,
+      "sha256": "b69354f4a6da6804516261d5bfec3e1ae318986efd72cfc9d670913a8657d80d"
+    },
+    {
+      "path": "public/data/era5/regional/254.f32",
+      "bytes": 815948,
+      "sha256": "218a7bf5cc232b07d655c8025137d9d928d6cc7f32012a4a3a5e17c0da65e25c"
+    },
+    {
+      "path": "public/data/era5/regional/255.f32",
+      "bytes": 815948,
+      "sha256": "97e93cfb6f11da2b013a52ab967660612b214ea75519c61a1596077f6f6b9683"
+    },
+    {
+      "path": "public/data/era5/regional/256.f32",
+      "bytes": 815948,
+      "sha256": "0160f55595544a949d6f1c89cb68bf64594c2d9b1e274e45515c37f3c6f457f0"
+    },
+    {
+      "path": "public/data/era5/regional/257.f32",
+      "bytes": 815948,
+      "sha256": "5f7ccec584f980e371184b2211827be59488e85c930ede1cb0d9cfd044b65e50"
+    },
+    {
+      "path": "public/data/era5/regional/258.f32",
+      "bytes": 815948,
+      "sha256": "7eabcd8db0a5d8480cb3c2502b2bc48dc2b01f7db45915e85459ff5ee112b2ee"
+    },
+    {
+      "path": "public/data/era5/regional/259.f32",
+      "bytes": 815948,
+      "sha256": "9ccdc2e950d2708649e2431f0170d4d66394c64f51e4e474b178e5512e6e6cdf"
+    },
+    {
+      "path": "public/data/era5/regional/26.f32",
+      "bytes": 815948,
+      "sha256": "63acd905bc5bd74e06c7ecdb9bb5cccb104b3638982d6701390112be9e394db2"
+    },
+    {
+      "path": "public/data/era5/regional/260.f32",
+      "bytes": 815948,
+      "sha256": "956a2a0fabe70b3f463acbdc6128c16a94ef1ee8547be2acaef931601e3d95d0"
+    },
+    {
+      "path": "public/data/era5/regional/261.f32",
+      "bytes": 815948,
+      "sha256": "dd015d0a887229a928138804a45a05c7d3ad758afc3a38266cce688e76f4b839"
+    },
+    {
+      "path": "public/data/era5/regional/262.f32",
+      "bytes": 815948,
+      "sha256": "dd5b9aeffadea2ec0fa8615cc1fca11851234e3ce4986342f56b3d50bd36a82c"
+    },
+    {
+      "path": "public/data/era5/regional/263.f32",
+      "bytes": 815948,
+      "sha256": "f8cc528b8b3956b565ffef5be47ce2fd84dae5a6f00df28baaac84c406a7aaeb"
+    },
+    {
+      "path": "public/data/era5/regional/27.f32",
+      "bytes": 815948,
+      "sha256": "a0b00196772e7a73f91666f1201e55782fb0b876d5446eb07500e72120455edb"
+    },
+    {
+      "path": "public/data/era5/regional/28.f32",
+      "bytes": 815948,
+      "sha256": "86b1b182ce38441cfaedf4fe4ee0aaacaaff00138c1e951e4c9ad17d7fb1f032"
+    },
+    {
+      "path": "public/data/era5/regional/29.f32",
+      "bytes": 815948,
+      "sha256": "7fd82507e0f6b30a8e828bc94d16cec86ee522c98f552807b6a7e66af94cc3f9"
+    },
+    {
+      "path": "public/data/era5/regional/3.f32",
+      "bytes": 815948,
+      "sha256": "c37c5a521e1f84167143ae586d9b8d0cf626bbdfc77a40c2fbb07c29214f1660"
+    },
+    {
+      "path": "public/data/era5/regional/30.f32",
+      "bytes": 815948,
+      "sha256": "a4491f064e85d706c8a1a2049af6c7f18c5e262d8b71dbbe629f86e32d56c7be"
+    },
+    {
+      "path": "public/data/era5/regional/31.f32",
+      "bytes": 815948,
+      "sha256": "b7be49a3d189232fb834192f3ab4ab44f7b2f98ec475f85ed305f1ac97e354e6"
+    },
+    {
+      "path": "public/data/era5/regional/32.f32",
+      "bytes": 815948,
+      "sha256": "b850f237eae65fc8ad3396dc7ed9854c153479f8e8cf21ceb1e73a33bb5b6ea9"
+    },
+    {
+      "path": "public/data/era5/regional/33.f32",
+      "bytes": 815948,
+      "sha256": "f1276a182990b2b80ad84f3799f2be93ae192fe18f3b2001c19f435bbc39f568"
+    },
+    {
+      "path": "public/data/era5/regional/34.f32",
+      "bytes": 815948,
+      "sha256": "94e8ae9f7f820d1b63e5533293bd0c5927fc6444a4d9a344133d58807473dcfc"
+    },
+    {
+      "path": "public/data/era5/regional/35.f32",
+      "bytes": 815948,
+      "sha256": "ffe6275f1b48a38657044daa73a37fe9177d0725346c929e576b0742f19cdd94"
+    },
+    {
+      "path": "public/data/era5/regional/36.f32",
+      "bytes": 815948,
+      "sha256": "da1e2ddbb2df0c3eb9ee8f8bfdd178800b47ebfedce15f1fad18ab5d86895fa0"
+    },
+    {
+      "path": "public/data/era5/regional/37.f32",
+      "bytes": 815948,
+      "sha256": "48bc935f00513227bd609e11440d4e7bff06eb3690f6729a6b40c4f13ce34336"
+    },
+    {
+      "path": "public/data/era5/regional/38.f32",
+      "bytes": 815948,
+      "sha256": "ca20bef9314b7dbbd5b2806bbbf2b802a0f65085dd977a50321b86296a43e4b3"
+    },
+    {
+      "path": "public/data/era5/regional/39.f32",
+      "bytes": 815948,
+      "sha256": "e8b00789a36bfeb00108019adb0246dc6aa6a0f6e96f31f0c402ee4423894858"
+    },
+    {
+      "path": "public/data/era5/regional/4.f32",
+      "bytes": 815948,
+      "sha256": "139a32b9c93fdd0f70630d4505f3090efef5457a56415f26f06a447f808c3629"
+    },
+    {
+      "path": "public/data/era5/regional/40.f32",
+      "bytes": 815948,
+      "sha256": "aefdc9a00f265be2027f0ac3813f4bc5d593cfea57c63b45dacac5227336aed7"
+    },
+    {
+      "path": "public/data/era5/regional/41.f32",
+      "bytes": 815948,
+      "sha256": "54ab19c7446ea8372ed910e349af1fc4a193bbe12430c8394a0d9247e24048d2"
+    },
+    {
+      "path": "public/data/era5/regional/42.f32",
+      "bytes": 815948,
+      "sha256": "c48508bd89a8dce78bb7ed0ca73de62ecf07c4dc54bd0d27fc6292bce11b272b"
+    },
+    {
+      "path": "public/data/era5/regional/43.f32",
+      "bytes": 815948,
+      "sha256": "297ec3f36bb17551c6a9d8a593361874a5cd63287a0c478d2f11951f14612712"
+    },
+    {
+      "path": "public/data/era5/regional/44.f32",
+      "bytes": 815948,
+      "sha256": "74ec819ea151e8f3763dad7a72fdf288cd29cd0f7c0798b8acea5f8f1fbaee66"
+    },
+    {
+      "path": "public/data/era5/regional/45.f32",
+      "bytes": 815948,
+      "sha256": "4ff6e0f450949243ea909d11d5096ca90c0e5818c3b89128a71f1fc0f352fe25"
+    },
+    {
+      "path": "public/data/era5/regional/46.f32",
+      "bytes": 815948,
+      "sha256": "efbb80498c81cbd4954209eb372f39b2b633b7a50e6f0a38d234cffc956c8167"
+    },
+    {
+      "path": "public/data/era5/regional/47.f32",
+      "bytes": 815948,
+      "sha256": "e6b14542d0f8bd251dc28592745092a14ec09a831c9fe79c91cab35ad98af707"
+    },
+    {
+      "path": "public/data/era5/regional/48.f32",
+      "bytes": 815948,
+      "sha256": "810c0062ec1dfcc58397fe29029cc51877108ebff7c8a3c895eb3b37f8d0dcb9"
+    },
+    {
+      "path": "public/data/era5/regional/49.f32",
+      "bytes": 815948,
+      "sha256": "fed7d6671af039bab6977c13ba246a22f16346d2a3abed22efb5c18f1ad34de9"
+    },
+    {
+      "path": "public/data/era5/regional/5.f32",
+      "bytes": 815948,
+      "sha256": "b60209eb9130ceff67280305c7bc3578cac71ac4fd62935a2a76feb92404b818"
+    },
+    {
+      "path": "public/data/era5/regional/50.f32",
+      "bytes": 815948,
+      "sha256": "dfc3521c50073624239fc49301b0d2cc1268bf5e9aeb559e7d33c6e925cff3d1"
+    },
+    {
+      "path": "public/data/era5/regional/51.f32",
+      "bytes": 815948,
+      "sha256": "e15cff735a2c391632c109d419719435d4717a8ef2177517452f785d575628f3"
+    },
+    {
+      "path": "public/data/era5/regional/52.f32",
+      "bytes": 815948,
+      "sha256": "148b5768459983a2b05af17b5c512bd20a59559eb7963004ab4e816689ae2a2c"
+    },
+    {
+      "path": "public/data/era5/regional/53.f32",
+      "bytes": 815948,
+      "sha256": "7e8bc52fc61d100e606018cfb5a674c288df6d7d7b05a459089edb0a0c2a3512"
+    },
+    {
+      "path": "public/data/era5/regional/54.f32",
+      "bytes": 815948,
+      "sha256": "11d134192a092e6d17bb2964404f92885d12f3524c1676437cceaf7fbb9134e5"
+    },
+    {
+      "path": "public/data/era5/regional/55.f32",
+      "bytes": 815948,
+      "sha256": "08a935ed699b10c647bc854bf4486ddff334c32599f15a31c65d5aee149f1018"
+    },
+    {
+      "path": "public/data/era5/regional/56.f32",
+      "bytes": 815948,
+      "sha256": "613bac61d120f702113fa18df57f1fed129f89ce54c420762dbbace3951caec6"
+    },
+    {
+      "path": "public/data/era5/regional/57.f32",
+      "bytes": 815948,
+      "sha256": "73d3600abc9f63921358c1d11f0011aa3b506e6a56002ce8011825e4f8e5e01e"
+    },
+    {
+      "path": "public/data/era5/regional/58.f32",
+      "bytes": 815948,
+      "sha256": "d0cbb56cb0dd9a9f2f1b3d124c2c25a42785f01650bac9ef9d62e0ca0d42ab9d"
+    },
+    {
+      "path": "public/data/era5/regional/59.f32",
+      "bytes": 815948,
+      "sha256": "bea6ce2916c932d652d78cc44a2de921b6c561996429d1e424942576624a1aef"
+    },
+    {
+      "path": "public/data/era5/regional/6.f32",
+      "bytes": 815948,
+      "sha256": "353f601b6d0363443988cbf74c5f08d5dcb3d91a8718c5fd46b7c86b2741f961"
+    },
+    {
+      "path": "public/data/era5/regional/60.f32",
+      "bytes": 815948,
+      "sha256": "e382ebe7e19c38086b01f7dc58341cc96afb506c673019129f1d653ebb6cbb47"
+    },
+    {
+      "path": "public/data/era5/regional/61.f32",
+      "bytes": 815948,
+      "sha256": "eb793d06f283867d8f9af58ffa3cfe22fb8d968d2e30d2a228d00d184b12e503"
+    },
+    {
+      "path": "public/data/era5/regional/62.f32",
+      "bytes": 815948,
+      "sha256": "9c2a8242486a4e122b21e9322a96f9e851672c5223cacbf6c07b53f95c054774"
+    },
+    {
+      "path": "public/data/era5/regional/63.f32",
+      "bytes": 815948,
+      "sha256": "36cc21f9b0f7541bdab826a8e390f643df4b9f01375b7326bd334a15ff0ad5cc"
+    },
+    {
+      "path": "public/data/era5/regional/64.f32",
+      "bytes": 815948,
+      "sha256": "7c749205f5e4b53507e8f3761215d56ebaa0549e5498b34eadb3409ae2fce3a3"
+    },
+    {
+      "path": "public/data/era5/regional/65.f32",
+      "bytes": 815948,
+      "sha256": "9071fb3ea2f367a8a7c112c6e69ff2281caf6bd3df5a6b13a91f78cb10b3b55c"
+    },
+    {
+      "path": "public/data/era5/regional/66.f32",
+      "bytes": 815948,
+      "sha256": "59731446ade7d8920b1da3483bed693927fe3e7fa32cc8e9b47386073dedae7e"
+    },
+    {
+      "path": "public/data/era5/regional/67.f32",
+      "bytes": 815948,
+      "sha256": "8891a51bfd6d06a39b4be63a2c9cf8c40bb79801457b24fce0aef89b12b0f07e"
+    },
+    {
+      "path": "public/data/era5/regional/68.f32",
+      "bytes": 815948,
+      "sha256": "015f0602238f87c0d34cc34e075f992b4ac99c5b16103bd4e2cb7451a2ce9813"
+    },
+    {
+      "path": "public/data/era5/regional/69.f32",
+      "bytes": 815948,
+      "sha256": "bd5e421ce8de965ebb0043db3fe4035936ea8480fb6a8a3ab886e1d499cb71b1"
+    },
+    {
+      "path": "public/data/era5/regional/7.f32",
+      "bytes": 815948,
+      "sha256": "6d0f2c8dbfe378ac5c8c7d2e4449a558ee24a06b48ed43750138cee3db0ab115"
+    },
+    {
+      "path": "public/data/era5/regional/70.f32",
+      "bytes": 815948,
+      "sha256": "7c0cd73be90451d43dcc8ce9ea09873e2047555d8fa5dfca38ffffa80e3b3dde"
+    },
+    {
+      "path": "public/data/era5/regional/71.f32",
+      "bytes": 815948,
+      "sha256": "2f0d4ca870be15d0fe34448a2b87053cfe79029e6fd2dd54efd85916f7ed9445"
+    },
+    {
+      "path": "public/data/era5/regional/72.f32",
+      "bytes": 815948,
+      "sha256": "eb2a8003118fca340b9acd8d67ad7b9dbe4b510e01e8d6938d5cc4ab34d31cb3"
+    },
+    {
+      "path": "public/data/era5/regional/73.f32",
+      "bytes": 815948,
+      "sha256": "122e4441b0a332945e32ce59182c872cf421d6523764415389c8fc706c26ee29"
+    },
+    {
+      "path": "public/data/era5/regional/74.f32",
+      "bytes": 815948,
+      "sha256": "69b0a09cbf334155bc6fb5886a39aac43fe5c31fadd4f048581f2dd23c63f50d"
+    },
+    {
+      "path": "public/data/era5/regional/75.f32",
+      "bytes": 815948,
+      "sha256": "0918407175f44140d544d935eacfae3017a45b555b8998b2ea387ac34714d34f"
+    },
+    {
+      "path": "public/data/era5/regional/76.f32",
+      "bytes": 815948,
+      "sha256": "30b9685bcd0c6f58cb2e7dda9ffd592ca765d5c01f998e5b9873c055bac7bcf9"
+    },
+    {
+      "path": "public/data/era5/regional/77.f32",
+      "bytes": 815948,
+      "sha256": "e993552f3377bb8997ff1533fd926d345ffb39b01029596b63db2b17ceaad3c9"
+    },
+    {
+      "path": "public/data/era5/regional/78.f32",
+      "bytes": 815948,
+      "sha256": "3d59f52b649095b9b87171fae18eee18b9db926f1a1d5b128157ff21d33fcb4a"
+    },
+    {
+      "path": "public/data/era5/regional/79.f32",
+      "bytes": 815948,
+      "sha256": "2155dfb32bd0cdec2f0109cd937f0e8965f3a1585ffb049a26f9f8e73f8b094f"
+    },
+    {
+      "path": "public/data/era5/regional/8.f32",
+      "bytes": 815948,
+      "sha256": "882277ab5b6d1057a74a3b5265a4539f7880f9488ad249a64e9144ea70bc551d"
+    },
+    {
+      "path": "public/data/era5/regional/80.f32",
+      "bytes": 815948,
+      "sha256": "9bfa949bf514e4eb819957c1db3642b72c2b9821e0cfbb2ef67140f66cc7126a"
+    },
+    {
+      "path": "public/data/era5/regional/81.f32",
+      "bytes": 815948,
+      "sha256": "ff03ee7d9d41f93edf5a11f79df617571fffdf87d6a813361271b97b28db84b2"
+    },
+    {
+      "path": "public/data/era5/regional/82.f32",
+      "bytes": 815948,
+      "sha256": "b2f5ef6795706ccc2e16eeabd1c0fada41f72e0b5bd8aa3003e9eb472a8cacf7"
+    },
+    {
+      "path": "public/data/era5/regional/83.f32",
+      "bytes": 815948,
+      "sha256": "44fe5a946ad18c54cdca36b6b1a325a49532159fb12618b1b747b109b4aefbe8"
+    },
+    {
+      "path": "public/data/era5/regional/84.f32",
+      "bytes": 815948,
+      "sha256": "3b2a652c880d4b3902cd738d12755680b61373f0e5f5eb7ad939fc5b20458833"
+    },
+    {
+      "path": "public/data/era5/regional/85.f32",
+      "bytes": 815948,
+      "sha256": "dbc6ef796de3d3eeb59e5f65067033e4883f25c535e53def37aa5df54f9df879"
+    },
+    {
+      "path": "public/data/era5/regional/86.f32",
+      "bytes": 815948,
+      "sha256": "5c5baa2e79ba35df4cd88908a8aac1c6a8b82b7cb31d2cff6d3ef4cf41389101"
+    },
+    {
+      "path": "public/data/era5/regional/87.f32",
+      "bytes": 815948,
+      "sha256": "d481d2a17de27f3ae55ebc7a182ff759a8e6fec968fa6d884029e77eb51681bc"
+    },
+    {
+      "path": "public/data/era5/regional/88.f32",
+      "bytes": 815948,
+      "sha256": "e81ade4810e8e7116cb3bedbe8727e4fd69a78bb400c6b725a6a4a7b3e0b7da7"
+    },
+    {
+      "path": "public/data/era5/regional/89.f32",
+      "bytes": 815948,
+      "sha256": "86062aaccf1730509c0380cd3ed850fac7f22c9ab6cb6f9d9ea6e90a67aeba40"
+    },
+    {
+      "path": "public/data/era5/regional/9.f32",
+      "bytes": 815948,
+      "sha256": "6ebf5e62e5f4c92b26d5c8ba7117ca32114f6ae3ae93540deb14e27a524ba7b7"
+    },
+    {
+      "path": "public/data/era5/regional/90.f32",
+      "bytes": 815948,
+      "sha256": "6ad7f7907cb6ab1aadf703260dff4a91fce5a59f91b4e841f8e916158a5df082"
+    },
+    {
+      "path": "public/data/era5/regional/91.f32",
+      "bytes": 815948,
+      "sha256": "d68bf54314747f3d56b1cfac472e30437814f44652b0b7e891543ca0cfbd2e3e"
+    },
+    {
+      "path": "public/data/era5/regional/92.f32",
+      "bytes": 815948,
+      "sha256": "ad5151d851efa14b8d6b77b55954a4d40ecc326368d413e4d4fdc20e9080c6b2"
+    },
+    {
+      "path": "public/data/era5/regional/93.f32",
+      "bytes": 815948,
+      "sha256": "8a717867b41956e6e887a95852eb3ff57ac2430a36e913a1416131ae3f13464c"
+    },
+    {
+      "path": "public/data/era5/regional/94.f32",
+      "bytes": 815948,
+      "sha256": "5c7e1fbc067061a05e2f479bfe415b8f372512c9e3af7a757c5fb11cbd81d1b1"
+    },
+    {
+      "path": "public/data/era5/regional/95.f32",
+      "bytes": 815948,
+      "sha256": "adc9978d88ba26439109d82bc5d0a71d85edf7acf5ed10767cbc00a89c99a160"
+    },
+    {
+      "path": "public/data/era5/regional/96.f32",
+      "bytes": 815948,
+      "sha256": "e5d000e07e384395b49283eaf9a9602fdaddfe448adf0846dc3eef23fb303375"
+    },
+    {
+      "path": "public/data/era5/regional/97.f32",
+      "bytes": 815948,
+      "sha256": "59b1d00a1af9d219fdbfb765b59956cd0a3599b8ff077586180500a3e96adc7d"
+    },
+    {
+      "path": "public/data/era5/regional/98.f32",
+      "bytes": 815948,
+      "sha256": "e385f7bda31e372b0a1543db9745fc7c666bcf7fe86a8fedef89716e59ee82f9"
+    },
+    {
+      "path": "public/data/era5/regional/99.f32",
+      "bytes": 815948,
+      "sha256": "35c8391ef8d35d3b2fc0ef452c7cc0ed3340fc50d7de54e61034941aa39922bf"
+    },
+    {
+      "path": "public/data/ibtracs/1980.json",
+      "bytes": 447589,
+      "sha256": "9519a85e7a08df67b274e9bcec5d0ac54215f9d6637be1b56a8b977d337a47f0"
+    },
+    {
+      "path": "public/data/ibtracs/1981.json",
+      "bytes": 438153,
+      "sha256": "ffe8e0eda53e3d9b3e52fdef8eb214d256f1e66a30d49753b3e7b091c3922df2"
+    },
+    {
+      "path": "public/data/ibtracs/1982.json",
+      "bytes": 454458,
+      "sha256": "4d9e901ae9b09d1bf5bcc53c8efe0483b7a9b6b870f7ce3da558111b3121ad65"
+    },
+    {
+      "path": "public/data/ibtracs/1983.json",
+      "bytes": 403353,
+      "sha256": "bfde3dcdd11ce72f358a2486e27c131e76cc84181d102a028b4477b47cdc7d97"
+    },
+    {
+      "path": "public/data/ibtracs/1984.json",
+      "bytes": 493596,
+      "sha256": "c720d515413797d908ddaa72ed894c44953ab75e95a6f0cf1252f1a58403af10"
+    },
+    {
+      "path": "public/data/ibtracs/1985.json",
+      "bytes": 525717,
+      "sha256": "7dc9925e5281916507bec578658dd4354895ecd6b1531780be0411bf71404f9c"
+    },
+    {
+      "path": "public/data/ibtracs/1986.json",
+      "bytes": 480540,
+      "sha256": "3d93702a523919affc486ef51fc5ec8ae9021d959187559e33ed595fb6bfb40d"
+    },
+    {
+      "path": "public/data/ibtracs/1987.json",
+      "bytes": 431009,
+      "sha256": "e7249c98729aedff82ffbdcf6429f590170ea1f71878ce3ebe741017faa2df7a"
+    },
+    {
+      "path": "public/data/ibtracs/1988.json",
+      "bytes": 412684,
+      "sha256": "f1b6d7050b6963aa001191c2d5304dea88ba1d2c7bafdb52674f04911b067711"
+    },
+    {
+      "path": "public/data/ibtracs/1989.json",
+      "bytes": 520766,
+      "sha256": "9bc9d7557e4f361383a74258ef252489c4755ea381e672f0bbf4ca507bb14935"
+    },
+    {
+      "path": "public/data/ibtracs/1990.json",
+      "bytes": 513887,
+      "sha256": "2a8219b4a999b9d467ad153ac2d27d69bc762cefd5ff9e4a3245826990c72d71"
+    },
+    {
+      "path": "public/data/ibtracs/1991.json",
+      "bytes": 446688,
+      "sha256": "97e807c9035072e8bff92e13f2db11562aceeb39baea234c000f64f4b234602f"
+    },
+    {
+      "path": "public/data/ibtracs/1992.json",
+      "bytes": 514636,
+      "sha256": "97db2e81bf517028f237075fa50a59c0d284a797c3cef1af6483b237f6d6877b"
+    },
+    {
+      "path": "public/data/ibtracs/1993.json",
+      "bytes": 446048,
+      "sha256": "eefc1e16fa3eaa55d7fbdcb9bf936f2fdfbf7b42ff4d99f94978ca417e93a18c"
+    },
+    {
+      "path": "public/data/ibtracs/1994.json",
+      "bytes": 542317,
+      "sha256": "cbb3fba7d32763646e0ad0f91af22369528995135ce725b18b4a770851193100"
+    },
+    {
+      "path": "public/data/ibtracs/1995.json",
+      "bytes": 432253,
+      "sha256": "438233558a9fa0dbe9ce2dd455d94253c9f478b658f191ef64efd3f191238bf5"
+    },
+    {
+      "path": "public/data/ibtracs/1996.json",
+      "bytes": 591175,
+      "sha256": "6a6558fa24f9edc9a6a36fdb38475633bd1406dffa13ec70401b59b8acf605ec"
+    },
+    {
+      "path": "public/data/ibtracs/1997.json",
+      "bytes": 567063,
+      "sha256": "76bd6692542cccccac1234f7789d9b7d5e81862b8e22002fdaaf8e85ee6dd959"
+    },
+    {
+      "path": "public/data/ibtracs/1998.json",
+      "bytes": 434403,
+      "sha256": "172cea4614700f8e01e70f363551e091fd52ca138348d213967f47d9c777eb1a"
+    },
+    {
+      "path": "public/data/ibtracs/1999.json",
+      "bytes": 386653,
+      "sha256": "f8f7ef67ea1437e204d9e297aeb6970bb7a7d7f39b9aa533b502c5c16d0b1b2d"
+    },
+    {
+      "path": "public/data/ibtracs/2000.json",
+      "bytes": 463277,
+      "sha256": "78a04b194a21929587ffeda6a8d617ceb8b099ea5a2c7a012952b4c2b02631d9"
+    },
+    {
+      "path": "public/data/ibtracs/2001.json",
+      "bytes": 415568,
+      "sha256": "4456d2917b08f5146f1f6d0247bd6b5a22317999a2e928cefa86bb6c66036349"
+    },
+    {
+      "path": "public/data/ibtracs/2002.json",
+      "bytes": 412846,
+      "sha256": "d5745be07f3578122c472f1f21e234ee6060dbfc6b6fef29452b3902c1dd94c0"
+    },
+    {
+      "path": "public/data/ibtracs/2003.json",
+      "bytes": 475816,
+      "sha256": "19f49a2e54834b822032dae6c5b68791137af69c2259342aebb2f78f5a2ca894"
+    },
+    {
+      "path": "public/data/ibtracs/2004.json",
+      "bytes": 474456,
+      "sha256": "22a2c0a286e4b728fca100ee187a01ae958a3aa308f02e5b2a6e6c3134dcb9f5"
+    },
+    {
+      "path": "public/data/ibtracs/2005.json",
+      "bytes": 478782,
+      "sha256": "60acedefc947c0ae005ececedd06574bf1c1f159a0c51aabb5224449101f8e21"
+    },
+    {
+      "path": "public/data/ibtracs/2006.json",
+      "bytes": 420227,
+      "sha256": "2c6012a6646ea8197608adbed7c5c787203ea24d1324ff7480b097a626666206"
+    },
+    {
+      "path": "public/data/ibtracs/2007.json",
+      "bytes": 381324,
+      "sha256": "4ad13ca7af90295e21127c50ef1dbc30fed0f6424098025b58c649ea6fbb84af"
+    },
+    {
+      "path": "public/data/ibtracs/2008.json",
+      "bytes": 419451,
+      "sha256": "3ced4ed73b60becbc360ec43b4df22cc19749d160ed79812b14924339429e8da"
+    },
+    {
+      "path": "public/data/ibtracs/2009.json",
+      "bytes": 416017,
+      "sha256": "b3b10dc7a9beb5bd7e1759987ae6724b5235f18c721044e981ad37cf3d755599"
+    },
+    {
+      "path": "public/data/ibtracs/2010.json",
+      "bytes": 341986,
+      "sha256": "615c8ae3964022ccd023a8dfaa9d69fd63ba8e305faba20aaed80fe39586508a"
+    },
+    {
+      "path": "public/data/ibtracs/2011.json",
+      "bytes": 389732,
+      "sha256": "78aeb30b2d704814ee873e4076e1c6d5a88f7aec576fad3ac0c8f1f11a784258"
+    },
+    {
+      "path": "public/data/ibtracs/2012.json",
+      "bytes": 437564,
+      "sha256": "b52085f4da38a0a6ccf94b97a3fb6d717b23273beb58bd066c30903bb71c641c"
+    },
+    {
+      "path": "public/data/ibtracs/2013.json",
+      "bytes": 414830,
+      "sha256": "c736c622939db6e36750ebb2806d8e56c776b1958a72ec9fc66b9db4c53951fb"
+    },
+    {
+      "path": "public/data/ibtracs/2014.json",
+      "bytes": 422191,
+      "sha256": "74a1ef55ca2418aafc391fb577078c532fe8b221973a7878682186ad0c0ef817"
+    },
+    {
+      "path": "public/data/ibtracs/2015.json",
+      "bytes": 516961,
+      "sha256": "62525eb231938f8f8bd8f1ae28698895285374d9a23556119952f273b0921610"
+    },
+    {
+      "path": "public/data/ibtracs/2016.json",
+      "bytes": 403459,
+      "sha256": "3e8b4718ba9a4ffdab18a2e4305ca3c4f70c6832f1dd8903d633db21ceb28407"
+    },
+    {
+      "path": "public/data/ibtracs/2017.json",
+      "bytes": 402417,
+      "sha256": "fcd27689a4e2b2f577813f691b0395358efe494227474a7f5fc944f802824f0e"
+    },
+    {
+      "path": "public/data/ibtracs/2018.json",
+      "bytes": 539314,
+      "sha256": "f3ead184a810d61a52cf400f2543e92670149292d6439ad379b03848286cc1a9"
+    },
+    {
+      "path": "public/data/ibtracs/2019.json",
+      "bytes": 477287,
+      "sha256": "544334d3cbea1f8787c827994247d9b5cf7e687b03878322f3ce0619ca96f54e"
+    },
+    {
+      "path": "public/data/ibtracs/2020.json",
+      "bytes": 454097,
+      "sha256": "ea3c26587c13a97eee3a4ed097908453596c59b22479852ba211839a80352c86"
+    },
+    {
+      "path": "public/data/ibtracs/2021.json",
+      "bytes": 442279,
+      "sha256": "c0afeea77c5d7dac65c28b043428dae2eb233a00bc4c7a770ad702fdf68b5ac1"
+    },
+    {
+      "path": "public/data/ibtracs/2022.json",
+      "bytes": 453606,
+      "sha256": "4561b4be69299d0dabac0f839d8212d338fa0ad50989f35ec8ad10aeca139db4"
+    },
+    {
+      "path": "public/data/ibtracs/2023.json",
+      "bytes": 444200,
+      "sha256": "0284bcb912009d887e22695dc4879b8ab0fa7adadec892e73392b1153ac5db3d"
+    },
+    {
+      "path": "public/data/ibtracs/2024.json",
+      "bytes": 434112,
+      "sha256": "bfcd0bbcfc55abf4a5cb820d5c3d9a5d7df261a923bc948c928ec2e36a435323"
+    },
+    {
+      "path": "public/data/ibtracs/2025.json",
+      "bytes": 494957,
+      "sha256": "cb3e99e223b2811a93442bd9eb571ab271607ad6a795152076b01dab642db35e"
+    },
+    {
+      "path": "public/data/ibtracs/ace.json",
+      "bytes": 859378,
+      "sha256": "79a0832412eb8fe535c9ab3e5d3d28b5f4a4b9d3e595a34795d3711ad3059e54"
+    },
+    {
+      "path": "public/data/ibtracs/index.json",
+      "bytes": 1399368,
+      "sha256": "25aa4aa9da9b3e016d4832dde3a68c68beaa1c800f38d6a0de24fd628348d6ca"
+    },
+    {
+      "path": "public/data/optional/coast/imerg-20230728T0200Z.png",
+      "bytes": 3469,
+      "sha256": "71063e081d09486661eeede24b4a420f96638d72e019b76e73fc680e39f5e0a1"
+    },
+    {
+      "path": "public/data/optional/coast/index.json",
+      "bytes": 3771,
+      "sha256": "d24f3cd12d076dcc934a68998f616b42456b37cc19f2ff0672e16e1ea4468a36"
+    },
+    {
+      "path": "public/data/optional/coast/worldcover-2021.png",
+      "bytes": 558672,
+      "sha256": "f62e85bdbcf07925ea8f1946467c119629f91e621012992407546fb16eb7b619"
+    },
+    {
+      "path": "public/data/optional/doksuri-landslides.json",
+      "bytes": 28184,
+      "sha256": "3bf71ee2d40fe3c2e7d8947c8218953feba4e0c168795e18f78df42c6d73b078"
+    },
+    {
+      "path": "public/data/optional/terrain/height.f32",
+      "bytes": 5760000,
+      "sha256": "9ea15438c7ed2255a5d3cbb5d7dd1ca2a0aead49e2b8ac76d54f9a03eaaa66f0"
+    },
+    {
+      "path": "public/data/optional/terrain/hillshade.png",
+      "bytes": 677955,
+      "sha256": "19a6e96c3598e7beaecbcc6b69635a5af025faa0b341e5749c33bb21c6d699f0"
+    },
+    {
+      "path": "public/data/optional/terrain/terrain.json",
+      "bytes": 2083,
+      "sha256": "6687a1d8385cb83f63e5f83bac359beafaa72f11da49544fa18473383ba29a40"
+    },
+    {
+      "path": "public/textures/earth-dark.webp",
+      "bytes": 319272,
+      "sha256": "75ec6311bc7e08807069e4ea4c54697f1643a32629b2b1c13fb4557b3763beb9"
+    },
+    {
+      "path": "public/textures/earth-natural.webp",
+      "bytes": 1204404,
+      "sha256": "79048a334bf888686df51ea6235985e2cd54f8e12b50fc414b401971f9104066"
+    }
+  ],
+  "quality_reports": [
+    "data/processed/ibtracs_quality.json",
+    "data/processed/era5_quality.json",
+    "data/processed/basemap_quality.json",
+    "data/processed/project_quality.json",
+    "data/processed/ace_quality.json",
+    "data/processed/optional_quality.json",
+    "data/processed/terrain_quality.json",
+    "data/processed/coastal_imagery_quality.json",
+    "data/processed/analytics_density_quality.json"
+  ],
+  "course_density": {
+    "projection": "Equal Earth",
+    "cell_area_km2": 295176.8644236625,
+    "assets": [
+      {
+        "path": "public/data/analytics/density-index.json",
+        "bytes": 312846,
+        "sha256": "bcce6ccadc5e3905ab05eeebc783885c925bca71d7229db59ed56d35eeec63b0"
+      },
+      {
+        "path": "public/data/analytics/natural-earth-land.json",
+        "bytes": 110697,
+        "sha256": "dfb0566acb44b21cba04aa854220c4f26ee699d6b6fd764b23358f5db7f59cc8"
+      }
+    ],
+    "quality_report": {
+      "path": "data/processed/analytics_density_quality.json",
+      "bytes": 4680,
+      "sha256": "c635e3bef8d11d424b900a4c6f8ab44eb2483b41e7d003a8637f466073c03486"
+    }
+  },
+  "prepared_data_root": "data/processed/frontend"
+}

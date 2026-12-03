@@ -1,0 +1,271 @@
+{
+  "status": "passed",
+  "precipitation": {
+    "source": "https://confluence.ecmwf.int/pages/viewpage.action?pageId=216494709",
+    "method": "ERA5 total precipitation is the one-hour accumulation ending at valid_time. Multiply metres of water equivalent by 1000 for millimetres. The 00 UTC accumulation covers the preceding day’s final hour."
+  },
+  "pressure": {
+    "gravity_m_s2": 9.80665,
+    "method": "Divide geopotential by standard gravity for geopotential height. Mark pressure-layer cells missing when surface pressure is lower than level pressure or missing at the same hour and grid cell."
+  },
+  "global_downsampling": "Retain source values at coincident 0.5° nodes, every second longitude and latitude. Retain both poles and one longitude sample at the seam.",
+  "expected_missing": "Sea surface temperature retains its native mask. Pressure layers mask below-surface cells; no missing values are filled with zero.",
+  "datasets": {
+    "global": {
+      "source": "Google Research ARCO-ERA5 / Copernicus C3S",
+      "source_grid_spacing_degrees": 0.25,
+      "browser_grid": {
+        "lon0": -180.0,
+        "lat0": 90.0,
+        "dx": 0.5,
+        "dy": -0.5,
+        "nx": 720,
+        "ny": 361,
+        "wrap": true
+      },
+      "time_coverage_utc": [
+        "2023-07-27T00:00:00Z",
+        "2023-07-27T18:00:00Z"
+      ],
+      "step_hours": 6,
+      "frames": 4,
+      "bytes_per_frame": 2079360,
+      "fields": {
+        "u": {
+          "units": "m/s",
+          "finite": 1039680,
+          "missing": 0,
+          "minimum": -23.166473388671875,
+          "maximum": 26.053237915039062
+        },
+        "v": {
+          "units": "m/s",
+          "finite": 1039680,
+          "missing": 0,
+          "minimum": -22.191864013671875,
+          "maximum": 24.68421745300293
+        }
+      },
+      "below_ground_cells": 0,
+      "cells_missing_surface_pressure": 0,
+      "sampled_float_values": 160,
+      "max_sample_abs_difference": 0
+    },
+    "regional": {
+      "source": "ERA5 single levels / Copernicus C3S",
+      "source_grid_spacing_degrees": 0.25,
+      "browser_grid": {
+        "lon0": 100.0,
+        "lat0": 45.0,
+        "dx": 0.25,
+        "dy": -0.25,
+        "nx": 181,
+        "ny": 161,
+        "wrap": false
+      },
+      "time_coverage_utc": [
+        "2023-07-20T00:00:00Z",
+        "2023-07-30T23:00:00Z"
+      ],
+      "step_hours": 1,
+      "frames": 264,
+      "bytes_per_frame": 815948,
+      "fields": {
+        "u": {
+          "units": "m/s",
+          "finite": 7693224,
+          "missing": 0,
+          "minimum": -32.09452819824219,
+          "maximum": 26.52325439453125
+        },
+        "v": {
+          "units": "m/s",
+          "finite": 7693224,
+          "missing": 0,
+          "minimum": -28.253890991210938,
+          "maximum": 31.478469848632812
+        },
+        "mslp": {
+          "units": "Pa",
+          "finite": 7693224,
+          "missing": 0,
+          "minimum": 96030.25,
+          "maximum": 102663.25
+        },
+        "precip": {
+          "units": "mm",
+          "finite": 7693224,
+          "missing": 0,
+          "minimum": 0.0,
+          "maximum": 36.141395568847656
+        },
+        "cloud": {
+          "units": "1",
+          "finite": 7693224,
+          "missing": 0,
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "sst": {
+          "units": "K",
+          "finite": 4725336,
+          "missing": 2967888,
+          "minimum": 287.940673828125,
+          "maximum": 308.39599609375
+        },
+        "sp": {
+          "units": "Pa",
+          "finite": 7693224,
+          "missing": 0,
+          "minimum": 58910.53515625,
+          "maximum": 102432.359375
+        }
+      },
+      "below_ground_cells": 0,
+      "cells_missing_surface_pressure": 0,
+      "sampled_float_values": 36960,
+      "max_sample_abs_difference": 0
+    },
+    "850": {
+      "source": "ERA5 pressure levels / Copernicus C3S",
+      "source_grid_spacing_degrees": 0.25,
+      "browser_grid": {
+        "lon0": 100.0,
+        "lat0": 45.0,
+        "dx": 0.25,
+        "dy": -0.25,
+        "nx": 181,
+        "ny": 161,
+        "wrap": false
+      },
+      "time_coverage_utc": [
+        "2023-07-24T00:00:00Z",
+        "2023-07-28T21:00:00Z"
+      ],
+      "step_hours": 3,
+      "frames": 40,
+      "bytes_per_frame": 349692,
+      "fields": {
+        "u": {
+          "units": "m/s",
+          "finite": 1099074,
+          "missing": 66566,
+          "minimum": -51.328460693359375,
+          "maximum": 42.70530700683594
+        },
+        "v": {
+          "units": "m/s",
+          "finite": 1099074,
+          "missing": 66566,
+          "minimum": -43.716644287109375,
+          "maximum": 52.95213317871094
+        },
+        "height": {
+          "units": "m",
+          "finite": 1099074,
+          "missing": 66566,
+          "minimum": 1078.320068359375,
+          "maximum": 1580.4278564453125
+        }
+      },
+      "below_ground_cells": 66566,
+      "cells_missing_surface_pressure": 0,
+      "sampled_float_values": 2400,
+      "max_sample_abs_difference": 0
+    },
+    "500": {
+      "source": "ERA5 pressure levels / Copernicus C3S",
+      "source_grid_spacing_degrees": 0.25,
+      "browser_grid": {
+        "lon0": 100.0,
+        "lat0": 45.0,
+        "dx": 0.25,
+        "dy": -0.25,
+        "nx": 181,
+        "ny": 161,
+        "wrap": false
+      },
+      "time_coverage_utc": [
+        "2023-07-24T00:00:00Z",
+        "2023-07-28T21:00:00Z"
+      ],
+      "step_hours": 3,
+      "frames": 40,
+      "bytes_per_frame": 349692,
+      "fields": {
+        "u": {
+          "units": "m/s",
+          "finite": 1165640,
+          "missing": 0,
+          "minimum": -41.75596618652344,
+          "maximum": 40.67704772949219
+        },
+        "v": {
+          "units": "m/s",
+          "finite": 1165640,
+          "missing": 0,
+          "minimum": -35.06852722167969,
+          "maximum": 42.30845642089844
+        },
+        "height": {
+          "units": "m",
+          "finite": 1165640,
+          "missing": 0,
+          "minimum": 5584.52001953125,
+          "maximum": 5950.83935546875
+        }
+      },
+      "below_ground_cells": 0,
+      "cells_missing_surface_pressure": 0,
+      "sampled_float_values": 2400,
+      "max_sample_abs_difference": 0
+    },
+    "200": {
+      "source": "ERA5 pressure levels / Copernicus C3S",
+      "source_grid_spacing_degrees": 0.25,
+      "browser_grid": {
+        "lon0": 100.0,
+        "lat0": 45.0,
+        "dx": 0.25,
+        "dy": -0.25,
+        "nx": 181,
+        "ny": 161,
+        "wrap": false
+      },
+      "time_coverage_utc": [
+        "2023-07-24T00:00:00Z",
+        "2023-07-28T21:00:00Z"
+      ],
+      "step_hours": 3,
+      "frames": 40,
+      "bytes_per_frame": 349692,
+      "fields": {
+        "u": {
+          "units": "m/s",
+          "finite": 1165640,
+          "missing": 0,
+          "minimum": -34.04583740234375,
+          "maximum": 54.21234130859375
+        },
+        "v": {
+          "units": "m/s",
+          "finite": 1165640,
+          "missing": 0,
+          "minimum": -41.3924560546875,
+          "maximum": 35.06782531738281
+        },
+        "height": {
+          "units": "m",
+          "finite": 1165640,
+          "missing": 0,
+          "minimum": 12173.9267578125,
+          "maximum": 12615.9736328125
+        }
+      },
+      "below_ground_cells": 0,
+      "cells_missing_surface_pressure": 0,
+      "sampled_float_values": 2400,
+      "max_sample_abs_difference": 0
+    }
+  }
+}

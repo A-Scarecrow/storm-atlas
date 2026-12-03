@@ -1,0 +1,154 @@
+{
+  "status": "passed",
+  "index": {
+    "path": "public/data/optional/coast/index.json",
+    "bytes": 3771,
+    "sha256": "d24f3cd12d076dcc934a68998f616b42456b37cc19f2ff0672e16e1ea4468a36"
+  },
+  "worldcover": {
+    "bounds": [
+      118.4,
+      24.5,
+      118.9,
+      25.0
+    ],
+    "image": "worldcover-2021.png",
+    "size": [
+      1500,
+      1500
+    ],
+    "source": "ESA WorldCover 2021 v200",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "© ESA WorldCover project 2021. Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.",
+    "classes": [
+      {
+        "code": 10,
+        "label": "林地",
+        "color": "#006400",
+        "displayPixels": 347379
+      },
+      {
+        "code": 20,
+        "label": "灌木",
+        "color": "#ffbb22",
+        "displayPixels": 57
+      },
+      {
+        "code": 30,
+        "label": "草地",
+        "color": "#ffff4c",
+        "displayPixels": 146739
+      },
+      {
+        "code": 40,
+        "label": "耕地",
+        "color": "#f096ff",
+        "displayPixels": 176814
+      },
+      {
+        "code": 50,
+        "label": "建成区",
+        "color": "#fa0000",
+        "displayPixels": 505715
+      },
+      {
+        "code": 60,
+        "label": "裸地或稀疏植被",
+        "color": "#b4b4b4",
+        "displayPixels": 107277
+      },
+      {
+        "code": 80,
+        "label": "永久水体",
+        "color": "#0064c8",
+        "displayPixels": 965237
+      },
+      {
+        "code": 90,
+        "label": "草本湿地",
+        "color": "#0096a0",
+        "displayPixels": 217
+      },
+      {
+        "code": 95,
+        "label": "红树林",
+        "color": "#00cf75",
+        "displayPixels": 565
+      }
+    ],
+    "nativeNominalMeters": 10,
+    "displayNominalMeters": 40,
+    "processing": "4× native center-sample nearest neighbor in both axes, exact class codes, transparent class 0",
+    "input": {
+      "path": "data/raw/optional/ESA_WorldCover_10m_2021_v200_jinjiang_subset.tif",
+      "bytes": 2443070,
+      "sha256": "f4d5dcac6a15b8bab7bfe380c274b00c091b3ad7b7c327eb69573bef1fed1840"
+    },
+    "output": {
+      "path": "public/data/optional/coast/worldcover-2021.png",
+      "bytes": 558672,
+      "sha256": "f62e85bdbcf07925ea8f1946467c119629f91e621012992407546fb16eb7b619"
+    }
+  },
+  "imerg": {
+    "bounds": [
+      117,
+      23,
+      121,
+      28
+    ],
+    "image": "imerg-20230728T0200Z.png",
+    "size": [
+      40,
+      50
+    ],
+    "source": "GPM IMERG Early Run V06E · NOAA AOML",
+    "credit": "NASA GPM IMERG Early Run V06E, distributed by NOAA AOML",
+    "time": "2023-07-28T02:00:00Z",
+    "unit": "mm/h",
+    "gridDegrees": 0.1,
+    "finiteCells": 1273,
+    "missingCells": 727,
+    "rateRange": [
+      0.00579834,
+      38.5
+    ],
+    "stops": [
+      {
+        "value": 0,
+        "color": "#3b5573"
+      },
+      {
+        "value": 1,
+        "color": "#629bd0"
+      },
+      {
+        "value": 5,
+        "color": "#43c8ab"
+      },
+      {
+        "value": 15,
+        "color": "#ffe082"
+      },
+      {
+        "value": 30,
+        "color": "#f58656"
+      },
+      {
+        "value": 40,
+        "color": "#d05fb2"
+      }
+    ],
+    "processing": "Original rates on original grid; north first; alpha=0 for the NOAA-designated missing cells",
+    "input": {
+      "path": "data/raw/optional/NASA_GPM_IMERG_Early_v06E_20230728T0200Z_fujian.csv",
+      "bytes": 83367,
+      "sha256": "cfa53478b1c3a958798ebfead4a6fb1b6781dd4bf687ad6290510226b14554f2"
+    },
+    "output": {
+      "path": "public/data/optional/coast/imerg-20230728T0200Z.png",
+      "bytes": 3469,
+      "sha256": "71063e081d09486661eeede24b4a420f96638d72e019b76e73fc680e39f5e0a1"
+    }
+  }
+}
