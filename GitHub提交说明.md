@@ -6,8 +6,8 @@
 
 风暴纪元 STORM ATLAS · 全球热带气旋时空演化与多层风场交互地图
 
-- 在线访问地址【实际发布并验证后填写】
-- GitHub 源码仓库【确认开源许可并实际创建后填写】
+- [在线访问地址](https://a-scarecrow.github.io/storm-atlas/dist/)
+- [GitHub 源码仓库](https://github.com/A-Scarecrow/storm-atlas)
 
 ## 作品简介与科学问题
 

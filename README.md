@@ -42,7 +42,7 @@ npm run build
 
 CesiumJS 负责 WGS 84 三维地球和轨迹，React 与 TypeScript 组织交互，ECharts 绘制统计图表，D3-geo 实现 Equal Earth，Python/Xarray 处理数据，Vite 构建页面。附 [Vibe Mapping 实践日志](Vibe_Mapping实践日志.md) 和 [课程提交说明](GitHub提交说明.md)。
 
-- GitHub 源码仓库【确认开源许可并实际创建后填写】
-- 在线访问地址【实际发布并验证后填写】
+- [GitHub 源码仓库](https://github.com/A-Scarecrow/storm-atlas)
+- [在线访问地址](https://a-scarecrow.github.io/storm-atlas/dist/)
 
 本目录供本地候选验收。公开提交前确认拟发布图面与地标复核、项目源码和资料分发许可，再按实际地址完成提交。 [正式作业](https://raw.githubusercontent.com/Jianghao/ucasmap/gh-pages/docs/assignment-2026.md) · [十项自查](https://raw.githubusercontent.com/Jianghao/ucasmap/gh-pages/docs/checklist-10.md)
