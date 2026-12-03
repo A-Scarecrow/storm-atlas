@@ -1,6 +1,6 @@
 # 2026-202628006010006-周吉哲-风暴纪元全球热带气旋时空可视化
 
-[课程 Issue 提交入口](https://github.com/Jianghao/ucasmap/issues) · [课程自查清单](https://raw.githubusercontent.com/Jianghao/ucasmap/gh-pages/docs/checklist-10.md)
+[课程提交 Issue #335](https://github.com/Jianghao/ucasmap/issues/335) · [课程 Issue 提交入口](https://github.com/Jianghao/ucasmap/issues) · [课程自查清单](https://raw.githubusercontent.com/Jianghao/ucasmap/gh-pages/docs/checklist-10.md)
 
 ## 1. 作品链接
 

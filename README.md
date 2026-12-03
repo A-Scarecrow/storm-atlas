@@ -47,5 +47,6 @@ CesiumJS 负责 WGS 84 三维地球和轨迹，React 与 TypeScript 组织交互
 
 - [GitHub 源码仓库](https://github.com/A-Scarecrow/storm-atlas)
 - [在线访问地址](https://a-scarecrow.github.io/storm-atlas/dist/)
+- [课程提交 Issue #335](https://github.com/Jianghao/ucasmap/issues/335)
 
 本仓库包含可运行网页、原创源码、公开数据说明、三张作品截图和课程提交材料。 [正式作业](https://raw.githubusercontent.com/Jianghao/ucasmap/gh-pages/docs/assignment-2026.md) · [十项自查](https://raw.githubusercontent.com/Jianghao/ucasmap/gh-pages/docs/checklist-10.md)
